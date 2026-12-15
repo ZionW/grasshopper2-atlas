@@ -6,20 +6,20 @@
 
 > **本站內容由 AI 生成，可能會有錯誤。使用前請查證官方文件，並在 Rhino 裡實際測試。**
 
-Rhino 9 的 Grasshopper 2 共 1,425 顆電池，每顆都有用途、輸入與輸出說明，其中 1,179 顆附可操作的小圖例。另有 Grasshopper 1 對照表（754 筆，附兩代電池圖示）、六個用 GH2 重做的 GH1 經典範例，以及 PDF 全文（[中](grasshopper2-atlas-zh.pdf)、[日](grasshopper2-atlas-ja.pdf)、[韓](grasshopper2-atlas-ko.pdf)）。
+Rhino 9 的 Grasshopper 2 共 1,425 顆電池，每顆都有用途、輸入與輸出說明，其中 1,179 顆附可操作的小圖例。另有 Grasshopper 1 對照表（754 筆，附兩代電池圖示）、六個用 GH2 重做的 GH1 經典範例。每個專區都有自己的 PDF，見下方表格或[下載頁](https://zionw.github.io/grasshopper2-atlas/#dl)。
 
 其他專區：
 
-- [Grasshopper 1](https://zionw.github.io/grasshopper2-atlas/#g1)：754 顆內建電池，逐顆有說明、輸入輸出，其中 462 顆有小圖例
-- [Kangaroo 2](https://zionw.github.io/grasshopper2-atlas/#k2)：以 GH1 為主，101 顆電池（47 顆有小圖例）、六個模擬與六張 GH1 接線圖
-- [Karamba3D](https://zionw.github.io/grasshopper2-atlas/#ka)：以 GH1 與 2.2 免費版為主，附平面剛架示範
-- [常用外掛](https://zionw.github.io/grasshopper2-atlas/#pl)：23 個外掛的用途與平台，其中九個有逐顆說明：[Ladybug](https://zionw.github.io/grasshopper2-atlas/#lb)、[Honeybee](https://zionw.github.io/grasshopper2-atlas/#hb)、[Dendro](https://zionw.github.io/grasshopper2-atlas/#de)、[Cocoon](https://zionw.github.io/grasshopper2-atlas/#co)、[Human](https://zionw.github.io/grasshopper2-atlas/#hu)、[EleFront](https://zionw.github.io/grasshopper2-atlas/#ef)、[Anemone](https://zionw.github.io/grasshopper2-atlas/#an)、[Bifocals](https://zionw.github.io/grasshopper2-atlas/#bi)、[VisualARQ 3](https://zionw.github.io/grasshopper2-atlas/#va)（只有 Windows 版）
+- [Grasshopper 1](https://zionw.github.io/grasshopper2-atlas/#g1)：754 顆內建電池，逐顆有說明、輸入輸出，其中 692 顆有小圖例
+- [Kangaroo 2](https://zionw.github.io/grasshopper2-atlas/#k2)：以 GH1 為主，101 顆電池（全部有小圖例）、六個模擬與六張 GH1 接線圖
+- [Karamba3D](https://zionw.github.io/grasshopper2-atlas/#ka)：以 GH1 與 2.2 免費版為主，76 顆電池中 60 顆有小圖例，附平面剛架示範
+- [常用外掛](https://zionw.github.io/grasshopper2-atlas/#pl)：23 個外掛的用途與平台，其中九個有逐顆說明：[Ladybug](https://zionw.github.io/grasshopper2-atlas/#lb)、[Honeybee](https://zionw.github.io/grasshopper2-atlas/#hb)、[Dendro](https://zionw.github.io/grasshopper2-atlas/#de)、[Cocoon](https://zionw.github.io/grasshopper2-atlas/#co)、[Human](https://zionw.github.io/grasshopper2-atlas/#hu)、[EleFront](https://zionw.github.io/grasshopper2-atlas/#ef)、[Anemone](https://zionw.github.io/grasshopper2-atlas/#an)、[Bifocals](https://zionw.github.io/grasshopper2-atlas/#bi)、[VisualARQ 3](https://zionw.github.io/grasshopper2-atlas/#va)（只有 Windows 版）。九個外掛共 648 顆，其中 535 顆有小圖例
 - [Rhino 9](https://zionw.github.io/grasshopper2-atlas/#r9)：系統需求與新功能
 
 注意事項：
 
 - 非官方資料。名稱與說明自行撰寫，日文與韓文名稱由詞彙表組合而成，未經母語者校對，歡迎開 issue 指正。
-- 圖例是簡化示範，數值以 Grasshopper 2 實際運算為準。
+- 圖例是網頁裡重寫的簡化示範，數值以軟體實際運算為準。功能相近的電池會共用同一張圖例，GH1 有部分電池沿用 GH2 的圖例。
 - 對照表的「官方對應」依 GH2 內建轉換規則，「本站建議」為人工比對。
 - 電池外觀大圖直接連到 McNeel 官方文件。`img/ic1.webp`（GH1）、`img/ic2.webp`（GH2）與 `img/ic3.webp`（Kangaroo 2）是供辨識用的電池圖示。圖示、外觀圖與軟體介面的著作權都屬 Robert McNeel & Associates，不隨本倉庫授權。
 - Kangaroo 2 由 Daniel Piker 開發，隨 Rhino 提供，圖示著作權屬原作者與 Robert McNeel & Associates。網頁上的模擬是另外寫的簡化版，不是 Kangaroo 的程式碼。
@@ -29,17 +29,40 @@ Rhino 9 的 Grasshopper 2 共 1,425 顆電池，每顆都有用途、輸入與�
 - VisualARQ 3 沒有公開的完整電池清單，這裡的 85 顆取自官方說明與更新記錄，沒有在 Windows 上核對。
 - 參考資料：[Grasshopper 2 文件](https://www.rhino3d.com/docs/grasshopper2/index.html)（Rhino 9.4，2026-12-14 版）。
 
+## PDF
+
+| 專區 | 中文 | 日本語 | 한국어 |
+|---|---|---|---|
+| 電池圖鑑（GH2） | [PDF](pdf/gh2-atlas-g2-zh.pdf) | [PDF](pdf/gh2-atlas-g2-ja.pdf) | [PDF](pdf/gh2-atlas-g2-ko.pdf) |
+| 新舊對照 | [PDF](pdf/gh2-atlas-gh1-zh.pdf) | [PDF](pdf/gh2-atlas-gh1-ja.pdf) | [PDF](pdf/gh2-atlas-gh1-ko.pdf) |
+| 經典範例 | [PDF](pdf/gh2-atlas-ex-zh.pdf) | [PDF](pdf/gh2-atlas-ex-ja.pdf) | [PDF](pdf/gh2-atlas-ex-ko.pdf) |
+| Grasshopper 1 | [PDF](pdf/gh2-atlas-g1-zh.pdf) | [PDF](pdf/gh2-atlas-g1-ja.pdf) | [PDF](pdf/gh2-atlas-g1-ko.pdf) |
+| Kangaroo 2 | [PDF](pdf/gh2-atlas-k2-zh.pdf) | [PDF](pdf/gh2-atlas-k2-ja.pdf) | [PDF](pdf/gh2-atlas-k2-ko.pdf) |
+| Karamba3D | [PDF](pdf/gh2-atlas-ka-zh.pdf) | [PDF](pdf/gh2-atlas-ka-ja.pdf) | [PDF](pdf/gh2-atlas-ka-ko.pdf) |
+| 常用外掛總覽 | [PDF](pdf/gh2-atlas-pl-zh.pdf) | [PDF](pdf/gh2-atlas-pl-ja.pdf) | [PDF](pdf/gh2-atlas-pl-ko.pdf) |
+| Ladybug | [PDF](pdf/gh2-atlas-lb-zh.pdf) | [PDF](pdf/gh2-atlas-lb-ja.pdf) | [PDF](pdf/gh2-atlas-lb-ko.pdf) |
+| Honeybee | [PDF](pdf/gh2-atlas-hb-zh.pdf) | [PDF](pdf/gh2-atlas-hb-ja.pdf) | [PDF](pdf/gh2-atlas-hb-ko.pdf) |
+| Dendro | [PDF](pdf/gh2-atlas-de-zh.pdf) | [PDF](pdf/gh2-atlas-de-ja.pdf) | [PDF](pdf/gh2-atlas-de-ko.pdf) |
+| Cocoon | [PDF](pdf/gh2-atlas-co-zh.pdf) | [PDF](pdf/gh2-atlas-co-ja.pdf) | [PDF](pdf/gh2-atlas-co-ko.pdf) |
+| Human | [PDF](pdf/gh2-atlas-hu-zh.pdf) | [PDF](pdf/gh2-atlas-hu-ja.pdf) | [PDF](pdf/gh2-atlas-hu-ko.pdf) |
+| EleFront | [PDF](pdf/gh2-atlas-ef-zh.pdf) | [PDF](pdf/gh2-atlas-ef-ja.pdf) | [PDF](pdf/gh2-atlas-ef-ko.pdf) |
+| Anemone | [PDF](pdf/gh2-atlas-an-zh.pdf) | [PDF](pdf/gh2-atlas-an-ja.pdf) | [PDF](pdf/gh2-atlas-an-ko.pdf) |
+| Bifocals | [PDF](pdf/gh2-atlas-bi-zh.pdf) | [PDF](pdf/gh2-atlas-bi-ja.pdf) | [PDF](pdf/gh2-atlas-bi-ko.pdf) |
+| VisualARQ 3 | [PDF](pdf/gh2-atlas-va-zh.pdf) | [PDF](pdf/gh2-atlas-va-ja.pdf) | [PDF](pdf/gh2-atlas-va-ko.pdf) |
+| Rhino 9 | [PDF](pdf/gh2-atlas-r9-zh.pdf) | [PDF](pdf/gh2-atlas-r9-ja.pdf) | [PDF](pdf/gh2-atlas-r9-ko.pdf) |
+| 全部合成一本 | [PDF](grasshopper2-atlas-zh.pdf) | [PDF](grasshopper2-atlas-ja.pdf) | [PDF](grasshopper2-atlas-ko.pdf) |
+
 ## 日本語
 
 > **内容はAIが生成したもので、誤りを含む可能性があります。使う前に公式資料を確認し、Rhinoで実際に試してください。**
 
-Rhino 9 の Grasshopper 2 の全1,425コンポーネントを、用途・入出力・図解つきで説明する非公式の図鑑です。GH1 対応表、6つの作例、Grasshopper 1・Kangaroo 2・Karamba3D・Ladybug・Honeybee・VisualARQ 3 などのプラグイン・Rhino 9 の特集、PDF を含みます。日本語は機械的に組み立てた訳を含み、ネイティブの校正は受けていません。誤りは issue でお知らせください。
+Rhino 9 の Grasshopper 2 の全1,425コンポーネントを、用途・入出力・図解つきで説明する非公式の図鑑です。GH1 対応表、6つの作例、Grasshopper 1・Kangaroo 2・Karamba3D・Ladybug・Honeybee・VisualARQ 3 などのプラグイン・Rhino 9 の特集を含み、PDF は章ごとにダウンロードできます。日本語は機械的に組み立てた訳を含み、ネイティブの校正は受けていません。誤りは issue でお知らせください。
 
 ## 한국어
 
 > **내용은 AI가 생성했으며 오류가 있을 수 있습니다. 사용하기 전에 공식 문서를 확인하고 Rhino에서 직접 시험하세요.**
 
-Rhino 9의 Grasshopper 2 컴포넌트 1,425개를 용도, 입출력, 그림과 함께 설명하는 비공식 도감입니다. GH1 대응표, 예제 여섯 개, Grasshopper 1·Kangaroo 2·Karamba3D·Ladybug·Honeybee·VisualARQ 3 등의 플러그인·Rhino 9 특집, PDF를 포함합니다. 한국어는 기계적으로 조합한 번역을 포함하며 원어민 교정을 거치지 않았습니다. 오류는 issue로 알려 주세요.
+Rhino 9의 Grasshopper 2 컴포넌트 1,425개를 용도, 입출력, 그림과 함께 설명하는 비공식 도감입니다. GH1 대응표, 예제 여섯 개, Grasshopper 1·Kangaroo 2·Karamba3D·Ladybug·Honeybee·VisualARQ 3 등의 플러그인·Rhino 9 특집을 포함하며 PDF는 구역별로 받을 수 있습니다. 한국어는 기계적으로 조합한 번역을 포함하며 원어민 교정을 거치지 않았습니다. 오류는 issue로 알려 주세요.
 
 ## Build
 
