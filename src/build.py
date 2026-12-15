@@ -42,13 +42,18 @@ for L in 0,1:
   LX.append(dict(n=[names.name(x['n'],L) for x in d],d=[jk[i][L] for i in range(len(d))],p=[['秒','초'][L] if k=='Second' else names.name(k.strip(),L) for k in N],f=[sep.join(TJ[L][iT[t]] for t in f.split('、')) for f in F],c=CJ[L],s=list(SJ[L].values())))
 assert all(len(s)==len(SUB) for s in SJ)
 UI=dict((a,[b,c]) for a,b,c in(l.rstrip('\n').split('|') for l in open(S+'/jk/ui.txt') if l.strip()));RUN=json.load(open(S+'/jk/runs.json'));GH1=json.load(open(S+'/cmp.json'))['rows']
+K2=json.load(open(S+'/jk/k2.json'));KT=[l.rstrip('\n').split('|') for l in open(S+'/jk/k2.txt') if l.strip()];assert len(K2)==len(KT)
 st=0
 D=[[x[0],x[1],'','',*x[4:]] for x in D]
-data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAMES='+j([[k,''] for k in N])+',FACT='+j(['']*len(F))+',UI='+j(UI)+',RUN='+j(RUN)+',GH1='+j(GH1)+',\nLX=[\n'+',\n'.join(map(j,LX))+'],\nDATA=[\n'+',\n'.join(map(j,D))+'\n];\n')
-app=('\n'.join(open(f'{S}/site/{f}').read() for f in ['i18n.js','demo1.js','demo2.js','demo3.js','pages.js','engine.js']))
+data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAMES='+j([[k,''] for k in N])+',FACT='+j(['']*len(F))+',UI='+j(UI)+',RUN='+j(RUN)+',GH1='+j(GH1)+',K2='+j(K2)+',K2X='+j([[r[a:a+2] for r in KT] for a in(1,3,5)])+',\nLX=[\n'+',\n'.join(map(j,LX))+'],\nDATA=[\n'+',\n'.join(map(j,D))+'\n];\n')
+R=lambda f:open(f'{S}/site/{f}').read()
+# engine.js 整份包在 { } 裡；k2.js 要用到它的函式，所以放進同一個區塊
+eng=R('engine.js');assert eng[:2]=='{\n'
+app='\n'.join([*map(R,['i18n.js','demo1.js','demo2.js','demo3.js','pages.js']),'{\n'+R('k2.js')+eng[2:]])
 # 檢查：介面用到的中文都有日韓文
 pg=open(S+'/site/page.html').read();need=set(re.findall(r"U\('([^']+)'",app))|set(re.findall(r'data-u[^>]*>(.*?)</(?:h1|a|span|button|p)>',pg))
 ex=open(S+'/site/pages.js').read();i=ex.index('EX=[');need|={t for t in re.findall(r"'([^']*)'",ex[i:]) if re.search('[一-龥]',t) and not re.match('.+ [XY]$|[XYZ] 比例',t)}|set(re.findall(r"[{,]([一-龥]+):\[",ex))
+k=open(S+'/site/k2.js').read();need|={t for t in re.findall(r"'([^'\n]*)'",k) if re.search('^[^`$<>]*[一-龥]',t) and '`' not in t}|set(re.findall(r"[{,]([一-龥]+):[\[f]",k))
 assert not need-set(UI)-set(RUN),need-set(UI)-set(RUN)
 assert '</script' not in data+app
 import base64,shutil
