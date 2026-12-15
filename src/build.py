@@ -1,6 +1,6 @@
 import json,os,sys
 S=os.path.dirname(os.path.abspath(__file__));O=sys.argv[1];os.makedirs(O,exist_ok=True)
-d=json.load(open(S+'/data.json'));zn=json.load(open(S+'/zh/names.json'));zn.update({'Motion':'移動量','Paper Type':'紙張類型'})
+d=json.load(open(S+'/data.json'));zn=json.load(open(S+'/zh/names.json'));zn.update({'Second ':'第二','Motion':'移動量','Paper Type':'紙張類型'})
 zh={}
 for i in range(7):
   for l in open(f'{S}/zh/{i:02}.txt'):
@@ -12,6 +12,8 @@ ix=lambda m,k:m.setdefault(k,len(m))
 D=[]
 import re
 for i,x in enumerate(d):
+  # Second 在時間電池是「秒」，在 Combine Deform 是「第二」，用尾端空格分開
+  if x['n']=='Combine Deform': x['p']=[[a,'Second ' if n=='Second' else n,*r] for a,n,*r in x['p']]
   P=[[int(a=='output'),ix(N,n),ix(F,'、'.join(T[t.strip()] for t in f.split(' · ')))] for a,n,f,_ in x['p']]
   D.append([x['i'],x['n'],zh[i][0],zh[i][1],x['c'],x['s'],P,int(bool(x['ex']))])
 CAT={'Params':['參數'],'Maths':['數學'],'Data':['資料'],'Text':['文字'],'Vector':['向量'],'Curve':['曲線'],'Surface':['曲面'],'Mesh':['網格'],'Intersect':['相交'],'Transform':['變換'],'Display':['顯示']}
@@ -37,7 +39,7 @@ for i in range(3):
 LX=[dict(n=[x[2] for x in D],d=[x[3] for x in D],p=[zn.get(k,k) for k in N],f=list(F),c=[v[0] for v in CAT.values()],s=list(SUB.values()))]
 for L in 0,1:
   sep='、' if L==0 else ', '
-  LX.append(dict(n=[names.name(x['n'],L) for x in d],d=[jk[i][L] for i in range(len(d))],p=[names.name(k,L) for k in N],f=[sep.join(TJ[L][iT[t]] for t in f.split('、')) for f in F],c=CJ[L],s=list(SJ[L].values())))
+  LX.append(dict(n=[names.name(x['n'],L) for x in d],d=[jk[i][L] for i in range(len(d))],p=[['秒','초'][L] if k=='Second' else names.name(k.strip(),L) for k in N],f=[sep.join(TJ[L][iT[t]] for t in f.split('、')) for f in F],c=CJ[L],s=list(SJ[L].values())))
 assert all(len(s)==len(SUB) for s in SJ)
 UI=dict((a,[b,c]) for a,b,c in(l.rstrip('\n').split('|') for l in open(S+'/jk/ui.txt') if l.strip()));RUN=json.load(open(S+'/jk/runs.json'));GH1=json.load(open(S+'/cmp.json'))['rows']
 st=0

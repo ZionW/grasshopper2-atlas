@@ -31,5 +31,6 @@ DF=[['分頁','Sets 分頁管清單、資料樹、集合與文字。','拆成 Da
 ['亂數','Random 用種子產生數列。','可以選亂數引擎，預設演算法不同。','同一個種子結果會不同，舊作品要重新挑種子。'],
 ['存放與追蹤','Data Dam 暫停資料，Data Recorder 記錄資料。','新增 Geometry Stash 與 Value Tracker，Data Dam 沒有直接對應。','要留住某次結果可先試 Geometry Stash。'],
 ['舊檔案','.gh 與 .ghx。','可以開啟或貼上 GH1 定義，接線會保留。GH1 仍隨 Rhino 一起提供。','轉換後先檢查角度、亂數，以及還保留成 GH1 電池的部分。']],
+DI=[['List Item|Graft Tree|Concatenate','Item From Index|Graft Tree|Concatenate'],['Surface|Brep','Surface'],['Construct Domain|Bounds','Interval From Limits|Numeric Bounds'],['Degrees|Radians','Angle|Angle Radians'],['Evaluate Curve','Curve Locus|Surface Locus|Locus From Length'],['Panel','Panel|Value|Text Input'],0,['Custom Preview','Assign Display·Colour'],['Random','Random Numbers'],['Data Dam|Data Recorder','Geometry Stash|Value Tracker'],0],
 HOW=['在電池對照表查 GH1 的英文名稱或縮寫，例如 Domain、Brep、Remap。','打開對應的 GH2 電池，看它的輸入端。接線前先確認輸入型別，角度與位置最常變。','表格寫「沒有直接對應」時，在圖鑑用功能搜尋，例如「等距」「最近」。','還是找不到，就把舊定義直接貼進 GH2。能轉換的會自動換成新電池，不能轉換的會以 GH1 電池的形式保留。'],
 KD=['官方對應','本站建議','沒有直接對應'],FL={a:'角度輸入改用 Angle 型別',d:'有輸入端被移除',m:'由多顆電池接手'};
