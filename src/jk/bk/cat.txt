@@ -1,0 +1,86 @@
+Import|匯入|読み込み|가져오기
+Analyze Data|分析資料|データ解析|데이터 분석
+Visualize Data|資料圖表|データの図化|데이터 시각화
+Analyze Geometry|分析幾何|形状の解析|형상 분석
+Extra|輔助工具|補助|보조 도구
+Version|版本|バージョン|버전
+Core|建立模型|モデル作成|모델 만들기
+Radiance|採光與日射|昼光と日射|주광과 일사
+Energy|能源|エネルギー|에너지
+Create|建立|作成|만들기
+Visualize|顯示|表示|표시
+Organize|整理|整理|정리
+Serialize|存取檔案|保存と読み込み|저장과 불러오기
+Basic Properties|基本性質|基本の性質|기본 속성
+Modifiers|材質|材質|재질
+Light Sources|光源與天空|光源と空|광원과 하늘
+Recipes|模擬|解析|해석
+Results|結果|結果|결과
+Constructions|構造|構成|구성
+Schedules|時程|スケジュール|스케줄
+Loads|負荷|負荷|부하
+HVAC|空調|空調|공조
+Simulate|模擬|解析|해석
+Result|結果|結果|결과
+Thermal Map|熱環境地圖|温熱マップ|온열 지도
+Creation|建立與烘焙|作成とベイク|만들기와 베이크
+Image|圖片|画像|이미지
+Reference|參考物件|参照|참조
+Misc|其他工具|その他|기타
+Texture Mapping|貼圖座標|テクスチャマッピング|텍스처 매핑
+Display|顯示|表示|표시
+Document Modifications|修改文件|文書の変更|문서 변경
+Document Info|文件資訊|文書の情報|문서 정보
+Annotations|標註|注釈|주석
+Attributes|屬性|属性|속성
+Bake|烘焙|ベイク|베이크
+Blocks|圖塊|ブロック|블록
+Files|檔案|ファイル|파일
+Filter|篩選|絞り込み|거르기
+Trees|資料樹|データツリー|데이터 트리
+Type|參數|パラメータ|파라미터
+Convert|轉換|変換|변환
+Intersect|布林運算|ブーリアン|불리언
+Filters|調整形狀|形の調整|형태 조정
+Analysis|分析|解析|분석
+IO|讀寫檔案|入出力|입출력
+Classic|一般迴圈|通常のループ|일반 반복
+Fast|快速迴圈|高速ループ|빠른 반복
+Internalized|內部迴圈|内部ループ|내부 반복
+Util|工具|ユーティリティ|유틸리티
+Cocoon|等值面|等値面|등치면
+Params|參數|パラメータ|파라미터
+Walls|牆|壁|벽
+Openings|門窗|ドアと窓|문과 창
+Columns & Beams|柱與樑|柱と梁|기둥과 보
+Slabs & Roofs|樓板與屋頂|スラブと屋根|슬래브와 지붕
+Stairs|樓梯|階段|계단
+Levels & Spaces|樓層與空間|階と空間|층과 공간
+Profiles|斷面|断面|단면
+Documentation|出圖|図面|도면
+Data|資料與 IFC|データと IFC|데이터와 IFC
+Maths|數學|数学|수학
+Curve|曲線|曲線|곡선
+Surface|曲面|サーフェス|서피스
+Mesh|網格|メッシュ|메시
+Transform|變換|変形|변형
+Geometry|幾何|ジオメトリ|지오메트리
+Domain|區間|範囲|도메인
+Matrix|矩陣|行列|행렬
+Polynomials|多項式|多項式|다항식
+Sequence|數列|数列|수열
+Text|文字|文字|문자
+Grid|格點|グリッド|그리드
+Division|等分|分割|분할
+Spline|樣條曲線|スプライン|스플라인
+Triangulation|三角網格|三角分割|삼각 분할
+Mathematical|數學相交|数学的な交差|수학적 교차
+Physical|實體相交|物理的な交差|물리적 교차
+Shape|形狀布林|形状のブール|형상 불리언
+Morph|變形|モーフ|모프
+Array|陣列|配列複製|배열 복사
+Euclidean|剛體變換|ユークリッド変換|유클리드 변환
+Widget|小工具|ウィジェット|위젯
+Dimensions|尺寸標註|寸法|치수
+Graphs|圖表|グラフ|그래프
+Preview|預覽|プレビュー|미리보기

@@ -1,0 +1,446 @@
+Geometry|幾何|ジオメトリ|지오메트리
+Brep|實體|ブレップ|브렙
+Breps|實體|ブレップ|브렙
+Color|顏色|色|색
+Colors|顏色|色|색
+Colour Source|顏色來源|色の出所|색 출처
+Data|資料|データ|데이터
+Matrix|矩陣|行列|행렬
+Wrap|循環|折り返し|순환
+Mask|遮罩|マスク|마스크
+Center|中心|中心|중심
+Set|集合|集合|집합
+Material Name|材質名稱|材質名|재질 이름
+Material Source|材質來源|材質の出所|재질 출처
+Bake|烘焙|ベイク|베이크
+Block Name|圖塊名稱|ブロック名|블록 이름
+Secondary Data 1|次要資料 1|副データ 1|보조 데이터 1
+Primary Data|主要資料|主データ|주 데이터
+Reset|重設|リセット|초기화
+Settings|設定|設定|설정
+Print Width|列印線寬|印刷線幅|인쇄 선폭
+Print Colour|列印顏色|印刷色|인쇄 색
+Print Color|列印顏色|印刷色|인쇄 색
+Print Colour Source|列印顏色來源|印刷色の出所|인쇄 색 출처
+Plot Color|列印顏色|印刷色|인쇄 색
+Plot Weight|列印線寬|印刷線幅|인쇄 선폭
+Mapped Mesh|已貼圖網格|マッピング済みメッシュ|매핑된 메시
+Input|輸入|入力|입력
+Output|輸出|出力|출력
+Hue|色相|色相|색상값
+Saturation|飽和度|彩度|채도
+Chroma|彩度|クロマ|크로마
+Update|更新|更新|갱신
+Display|顯示|表示|표시
+Extent|範圍數|範囲|범위
+Extrusion|擠出物|押し出し|돌출
+Tag|標籤|タグ|태그
+Diffuse|漫射色|拡散色|확산색
+Specular|反光色|鏡面色|반사색
+Emission|自發光|発光色|발광색
+Shine|光澤|光沢|광택
+Gloss|光澤|光沢|광택
+Dimension|標註|寸法|치수
+Dimension Style|標註樣式|寸法スタイル|치수 스타일
+Dimension style|標註樣式|寸法スタイル|치수 스타일
+Linetype|線型|線種|선종류
+Linetype Name|線型名稱|線種名|선종류 이름
+BakeName|烘焙名稱|ベイク名|베이크 이름
+Bake Settings|烘焙設定|ベイク設定|베이크 설정
+Activate|啟動|実行|실행
+Run|執行|実行|실행
+run|執行|実行|실행
+Execute|執行|実行|실행
+Output Messages|訊息|メッセージ|메시지
+Volume Settings|體積設定|ボリューム設定|볼륨 설정
+Layer Name|圖層名稱|レイヤ名|레이어 이름
+Layer Names|圖層名稱|レイヤ名|레이어 이름
+Layer Full Path|圖層完整路徑|レイヤのフルパス|레이어 전체 경로
+Layer Filter|圖層篩選|レイヤの絞り込み|레이어 필터
+Scale Factor|縮放倍率|倍率|배율
+Size Factor|大小倍率|倍率|크기 배율
+GoalObjects|目標|ゴール|목표
+On|開啟|オン|켜기
+Stream|資料流|ストリーム|스트림
+Cull Pattern|剔除樣式|間引きパターン|솎기 패턴
+Dispatch pattern|分流樣式|振り分けパターン|나누기 패턴
+Dispatch Pattern|分流樣式|振り分けパターン|나누기 패턴
+Sift Pattern|篩分樣式|ふるい分けパターン|체 패턴
+Culture|語系|カルチャ|문화권
+Branch|分支|分岐|가지
+UV Point|UV 座標|UV 座標|UV 좌표
+UV Points|UV 座標|UV 座標|UV 좌표
+System|座標系|座標系|좌표계
+component|分量|成分|성분
+X component|X 分量|X 成分|X 성분
+Y component|Y 分量|Y 成分|Y 성분
+Z component|Z 分量|Z 成分|Z 성분
+U component|U 區間|U 区間|U 구간
+V component|V 區間|V 区間|V 구간
+X coordinate|X 座標|X 座標|X 좌표
+Y coordinate|Y 座標|Y 座標|Y 좌표
+Z coordinate|Z 座標|Z 座標|Z 좌표
+U coordinate|U 座標|U 座標|U 좌표
+V coordinate|V 座標|V 座標|V 좌표
+W coordinate|W 座標|W 座標|W 좌표
+Unitize|單位化|単位化|단위화
+Unit vector|單位向量|単位ベクトル|단위 벡터
+Tangent|切線|接線|접선
+Trim|修剪|トリム|트림
+Isosurface|等值線|等値線|등치선
+Justification|對齊方式|文字揃え|정렬
+Overwrite Text|取代文字|置き換え文字|대체 글자
+Block|圖塊|ブロック|블록
+Block Definition|圖塊定義|ブロック定義|블록 정의
+FilePath|檔案路徑|ファイルパス|파일 경로
+Folder|資料夾|フォルダ|폴더
+Folder Path|資料夾路徑|フォルダのパス|폴더 경로
+File Name|檔名|ファイル名|파일 이름
+Excluded Geometry|不符合的幾何|対象外の形状|제외된 형상
+Included Geometry|符合的幾何|対象の形状|포함된 형상
+Val|值|値|값
+Counter|目前次數|カウンター|현재 횟수
+Exit|停止條件|終了条件|종료 조건
+Strength|強度|強さ|세기
+Strengths|強度|強さ|세기
+Visibility|可見|表示状態|표시 상태
+Fixed|固定大小|固定|고정
+Absolute|固定線寬|絶対値|절댓값
+RestAngle|目標角度|目標角度|목표 각도
+FoldStart|摺線起點|折り線の始点|접힘선 시작
+FoldEnd|摺線終點|折り線の終点|접힘선 끝
+Tip1|翼尖 1|先端 1|끝점 1
+Tip2|翼尖 2|先端 2|끝점 2
+PlaneA|平面 A|平面 A|평면 A
+PlaneB|平面 B|平面 B|평면 B
+LineA|線 A|線 A|선 A
+LineB|線 B|線 B|선 B
+First Number|第一個數|一つ目の数|첫째 수
+Second Number|第二個數|二つ目の数|둘째 수
+Larger than|大於|より大きい|보다 큼
+Smaller than|小於|より小さい|보다 작음
+… or Equal to|含等於|以上・以下|같음 포함
+Inequality|不相等|等しくない|같지 않음
+Partial Results|逐步結果|途中結果|중간 결과
+Rows|列數|行数|행 수
+Columns|欄數|列数|열 수
+length|長度|長さ|길이
+Arithmetic mean|平均|平均|평균
+Series|數列|数列|수열
+Reduction|減少數量|減らす数|줄일 수
+Hit|命中|ヒット|적중
+Case|區分大小寫|大文字小文字の区別|대소문자 구분
+Gate|閘門|ゲート|게이트
+Fields|場|場|필드
+Base plane|基準平面|基準平面|기준 평면
+CP Index|最近點索引|最近点の番号|최근접점 번호
+Reflex|優角|優角|우각
+Planar|平面與否|平面か|평면 여부
+Inertia|慣性|慣性|관성
+Pipe|圓管|パイプ|파이프
+Tip|尖端|先端|끝
+ID|識別碼|ID|ID
+Hull|凸包|凸包|볼록껍질
+Min Radius|最小半徑|最小半径|최소 반지름
+Max Radius|最大半徑|最大半径|최대 반지름
+Links|連線|つながり|연결
+Neighbours|鄰點|隣|이웃
+Shrink Quads|四邊形改三角形|四角形を三角形に|사각형을 삼각형으로
+Obstruction|遮擋物|障害物|장애물
+Gap|間距|すき間|간격
+Cutter|切割物|カッター|자르는 형상
+Twisted Box|扭曲方塊|ねじれボックス|뒤틀린 상자
+Forces|力|力|힘
+Hatch Geometry|填色線條|ハッチの線|해치 선
+Destination|存檔位置|保存先|저장 위치
+Object Type|物件類型|物体の種類|객체 종류
+Ghost Geometry|幽靈幾何|ゴースト形状|고스트 형상
+Guids|識別碼|GUID|GUID
+Guide Tree|參考樹|基準ツリー|기준 트리
+Volumes|體積|ボリューム|볼륨
+Bitmap|點陣圖|ビットマップ|비트맵
+Bitmap Path|圖片路徑|画像のパス|이미지 경로
+BoundingBox|外框|バウンディングボックス|경계 상자
+UserData Keys|使用者文字鍵|ユーザーテキストのキー|사용자 텍스트 키
+UserData Values|使用者文字值|ユーザーテキストの値|사용자 텍스트 값
+Hatch Pattern Name|填色圖案名稱|ハッチ名|해치 이름
+Hatch Scale|填色比例|ハッチの倍率|해치 배율
+Hatch Rotation|填色角度|ハッチの角度|해치 각도
+Viewport Name|視圖名稱|ビュー名|뷰 이름
+Camera Location|相機位置|カメラ位置|카메라 위치
+Camera Target|相機目標|カメラの注視点|카메라 목표
+Camera Lens Length|鏡頭焦距|レンズの焦点距離|렌즈 초점거리
+Light Style|燈光類型|ライトの種類|조명 종류
+Intensity|強度|強さ|세기
+Text Objects|文字物件|文字オブジェクト|글자 객체
+Damping|阻尼|減衰|감쇠
+LowerLimit|下限|下限|하한
+UpperLimit|上限|上限|상한
+LengthFactor|長度倍率|長さの倍率|길이 배율
+Domain start|起點|始まり|시작
+Domain end|終點|終わり|끝
+Mapped|映射值|変換後の値|변환된 값
+Clipped|截限值|範囲内に収めた値|범위로 자른 값
+Lock|鎖定端點|端を固定|끝 고정
+Real|實部|実部|실수부
+Imaginary|虛部|虚部|허수부
+Shift Offset|位移量|ずらす量|이동량
+Step|間隔|間隔|간격
+Truncation factor|截除比例|切り捨て率|절삭 비율
+Null Flags|空值標記|null の印|null 표시
+Chunks|分組|まとまり|묶음
+Join|連接文字|つなぐ文字|연결 글자
+Separators|分隔字元|区切り文字|구분 글자
+Element|元素|要素|요소
+Highest|最高點|最高点|최고점
+Lowest|最低點|最低点|최저점
+Kinks|在轉折處切開|折れ点で分割|꺾인 곳에서 나눔
+Normalized|以比例表示|正規化|정규화
+Fillet Radius|圓角半徑|フィレット半径|모깎기 반지름
+Edge Start|邊起點|辺の始点|변 시작
+Edge End|邊終點|辺の終点|변 끝
+Naked|外露邊|裸のエッジ|노출 모서리
+Face|面|面|면
+Miter|轉角處理|角の処理|모서리 처리
+Content|內容|内容|내용
+Convex|凸|凸|볼록
+Concave|凹|凹|오목
+Exposure|曝曬量|露出量|노출량
+Solids|實體|ソリッド|솔리드
+Intersections|交線|交線|교선
+Emitter|推開來源|押しのける元|밀어내는 근원
+From|起始方向|元の向き|처음 방향
+To|目標方向|先の向き|목표 방향
+Inverse|反變換|逆変換|역변환
+Scale X|X 比例|X 倍率|X 배율
+Scale Y|Y 比例|Y 倍率|Y 배율
+Scale Z|Z 比例|Z 倍率|Z 배율
+Cyan|青|シアン|시안
+Magenta|洋紅|マゼンタ|마젠타
+Yellow|黃|イエロー|노랑
+Black|黑|ブラック|검정
+Visible Curves|可見線|見える線|보이는 선
+Hidden Curves|隱藏線|隠れ線|숨은 선
+Attributed Geometry|帶屬性幾何|属性付き形状|속성 붙은 형상
+Referenced Object|參考物件|参照物体|참조 객체
+Rhino Object|Rhino 物件|Rhino オブジェクト|Rhino 객체
+Rhino Objects|Rhino 物件|Rhino オブジェクト|Rhino 객체
+Curve Radius|曲線半徑|曲線の半径|곡선 반지름
+Point Radius|點半徑|点の半径|점 반지름
+Voxel Size|體素大小|ボクセルの大きさ|복셀 크기
+Bandwidth|帶寬|帯域幅|대역폭
+Isovalue|等值|等値|등치값
+Adaptivity|簡化程度|簡略化の度合い|단순화 정도
+Min Value|最小值|最小値|최솟값
+Max Value|最大值|最大値|최댓값
+Mask Invert|反轉遮罩|マスクを反転|마스크 반전
+Closest Points|最近點|最近点|최근접점
+Read|讀取|読み込み|읽기
+Write|寫出|書き出し|쓰기
+Repeat|重複次數|繰り返し回数|반복 횟수
+Trigger|觸發|トリガー|트리거
+Iteration|第幾次|回目|몇 번째
+Password|密碼|パスワード|비밀번호
+ms|毫秒|ミリ秒|밀리초
+Charges|電荷|チャージ|전하
+Iso|等值|等値|등치값
+Cell Size|格子大小|セルの大きさ|셀 크기
+Momentum|動量|勢い|운동량
+Animate|動畫|アニメーション|애니메이션
+MaxIterations|最多迭代|最大反復回数|최대 반복
+Threshold|收斂門檻|収束しきい値|수렴 기준
+name|名稱|名前|이름
+rooms|房間|部屋|방
+hb_objs|Honeybee 物件|Honeybee オブジェクト|Honeybee 객체
+run|執行|実行|실행
+data|資料集合|データ|데이터
+model|模型|モデル|모델
+mesh|網格|メッシュ|메시
+north|北方|北|북쪽
+results|結果|結果|결과
+legend_par|圖例參數|凡例の設定|범례 설정
+schedule|時程|スケジュール|스케줄
+legend|圖例|凡例|범례
+location|地點|地点|위치
+values|數值|値|값
+title|標題|タイトル|제목
+grid_filter|測點網格篩選|グリッドの絞り込み|격자 필터
+vis_set|視覺化集合|可視化セット|시각화 세트
+points|點|点|점
+folder|資料夾|フォルダ|폴더
+timestep|時間步長|時間刻み|시간 간격
+radiance_par|Radiance 參數|Radiance パラメータ|Radiance 매개변수
+run_settings|執行設定|実行設定|실행 설정
+context|周圍環境|周囲の形状|주변 형상
+hoys|年小時序|年間時刻|연중 시각
+grid_size|網格大小|グリッドの大きさ|격자 크기
+wea|Wea 日射資料|Wea 日射データ|Wea 일사 자료
+cpu_count|CPU 核心數|CPU 数|CPU 수
+modifier|材質|材質|재질
+sql|SQL 結果檔|SQL 結果ファイル|SQL 결과 파일
+epw_file|EPW 檔|EPW ファイル|EPW 파일
+epw|EPW 檔|EPW ファイル|EPW 파일
+geo|幾何|ジオメトリ|지오메트리
+geometry|幾何|ジオメトリ|지오메트리
+mrt|平均輻射溫度|平均放射温度|평균복사온도
+period|時段|期間|기간
+colors|顏色|色|색
+shades|遮陽|日除け|차양
+hdr|HDR 影像|HDR 画像|HDR 영상
+mat|材料|材料|재료
+scale|比例|倍率|배율
+hb_obj|Honeybee 物件|Honeybee オブジェクト|Honeybee 객체
+operable|可開啟|開閉できる|개폐 가능
+constr|構造|構成|구성
+air_speed|風速|風速|풍속
+wind_speed|風速|風速|풍속
+condition|狀況|状態|상태
+vectors|向量|ベクトル|벡터
+apertures|開口|開口部|개구부
+wire_frame|線框|ワイヤー|와이어
+sky|天空|空|하늘
+keywords|關鍵字|キーワード|키워드
+air_temp|氣溫|気温|기온
+temperature|溫度|温度|온도
+sky_mtx|天空矩陣|スカイマトリクス|하늘 행렬
+center_pt|中心點|中心点|중심점
+ep_constr|能源構造|エネルギー用の構成|에너지용 구성
+rad_mod|Radiance 材質|Radiance 材質|Radiance 재질
+doors|門|扉|문
+constr_set|構造組|構成セット|구성 세트
+thickness|厚度|厚さ|두께
+join_words|同時符合|すべて含む|모두 포함
+add_str|附加設定文字|追加設定|추가 설정
+lighting|照明|照明|조명
+hot_water|熱水|給湯|급탕
+statement|條件式|条件式|조건식
+type|類型|種類|종류
+ground_ref|地面反射率|地面の反射率|지면 반사율
+height|高度|高さ|높이
+compass|指北針|方位記号|나침반
+int_mtx|遮擋矩陣|交差行列|교차 행렬
+rel_humid|相對濕度|相対湿度|상대습도
+rel_humidity|相對濕度|相対湿度|상대습도
+solar_body_par|日射人體參數|日射用の人体設定|일사 인체 설정
+load|負荷|負荷|부하
+resolution|解析度|解像度|해상도
+attribute|屬性|属性|속성
+faces|面|面|면
+mod_set|材質組|材質セット|재질 세트
+program|用途|用途|용도
+view|視角|ビュー|뷰
+grid|測點網格|グリッド|격자
+idf|IDF 檔|IDF ファイル|IDF 파일
+flow_per_area|每面積流量|面積あたり流量|면적당 유량
+base_pt|基準點|基準点|기준점
+comf_obj|舒適結果|快適性の結果|쾌적 결과
+unit|單位|単位|단위
+month|月|月|월
+day|日|日|일
+hour|小時|時|시
+viewport|視窗|ビューポート|뷰포트
+offset_dist|偏移距離|オフセット距離|오프셋 거리
+ddy_file|DDY 檔|DDY ファイル|DDY 파일
+font|字型|フォント|글꼴
+prefix|前綴|接頭辞|접두사
+vintage|建造年代|建設年代|건축 연대
+cooling|冷房|冷房|냉방
+heating|暖房|暖房|난방
+efficiency|效率|効率|효율
+conductivity|熱傳導率|熱伝導率|열전도율
+setpoint|設定溫度|設定温度|설정온도
+comfort|舒適與否|快適か|쾌적 여부
+width|寬度|幅|폭
+position|位置|位置|위치
+irradiance|日射照度|日射照度|일사 조도
+met_rate|代謝率|代謝量|대사율
+category|分類|分類|분류
+metric|指標|指標|지표
+conditioned|有空調|空調あり|공조 있음
+people|人員|人員|인원
+window|窗|窓|창
+skylight|天窗|天窓|천창
+direction|方向|方向|방향
+dry_bulb|乾球溫度|乾球温度|건구온도
+wind_direction|風向|風向|풍향
+pressure|氣壓|気圧|기압
+clothing|衣著量|着衣量|착의량
+density|密度|密度|밀도
+ratio|比例|割合|비율
+win_height|窗高|窓の高さ|창 높이
+sill_height|窗台高|窓台の高さ|창대 높이
+ground|地面|地盤|지반
+materials|材料|材料|재료
+transmittance|透射率|透過率|투과율
+reflectance|反射率|反射率|반사율
+adiabatic|絕熱|断熱|단열
+walls|牆|壁|벽
+floors|樓板|床|바닥
+roofs|屋頂|屋根|지붕
+terrain|地形|地形|지형
+vector|向量|ベクトル|벡터
+hoy|年小時序|年間時刻|연중 시각
+date|日期|日付|날짜
+sim_par|模擬參數|解析パラメータ|해석 매개변수
+osw|OSW 檔|OSW ファイル|OSW 파일
+osm|OSM 檔|OSM ファイル|OSM 파일
+VisualARQ Object|VisualARQ 物件|VisualARQ オブジェクト|VisualARQ 객체
+Wall|牆|壁|벽
+Wall Style|牆樣式|壁スタイル|벽 스타일
+Wall Alignment|牆對齊|壁の位置合わせ|벽 정렬
+Wall Alignment Offset|對齊偏移|位置合わせのオフセット|정렬 간격
+Alignment Offset|對齊偏移|位置合わせのオフセット|정렬 간격
+Wall Height|牆高|壁の高さ|벽 높이
+Wall Layer|牆層|壁の層|벽 층
+Wall path curve|牆路徑|壁の経路|벽 경로
+Layers|層|層|층
+Options|選項|オプション|옵션
+Wrapping at ends|端部收邊|端部の巻き込み|끝 마감
+Wrapping at openings|開口收邊|開口部の巻き込み|개구부 마감
+Core|核心層|芯材|심재
+Insertion Point|插入點|挿入点|삽입점
+Door Style|門樣式|ドアスタイル|문 스타일
+Door Alignment|門對齊|ドアの位置合わせ|문 정렬
+Aperture|開啟程度|開き具合|열림 정도
+Max Aperture|最大開啟程度|最大の開き具合|최대 열림 정도
+Elevation|標高|高さ|높이
+Cut Depth|切割深度|切り込みの深さ|절단 깊이
+Column Style|柱樣式|柱スタイル|기둥 스타일
+Column Alignment|柱對齊|柱の位置合わせ|기둥 정렬
+Insert Mark|插入標記|挿入マーク|삽입 표시
+Mirrored|鏡射|反転|반전
+Profile Mirrored|斷面鏡射|断面を反転|단면 반전
+Slab|樓板|スラブ|슬래브
+Slab Style|樓板樣式|スラブスタイル|슬래브 스타일
+Boundary curve|邊界曲線|境界曲線|경계 곡선
+Edge Cut|邊緣切角|端部の切り方|가장자리 절단
+Clearance height|淨高|有効高さ|유효 높이
+Top Cut Height|上方切割高度|上部の切断高さ|위쪽 절단 높이
+Stair|樓梯|階段|계단
+Stair path|樓梯路徑|階段の経路|계단 경로
+Stair Style|樓梯樣式|階段スタイル|계단 스타일
+Stair Alignment|樓梯對齊|階段の位置合わせ|계단 정렬
+Step Count|階數|段数|단 수
+Tread|踏面|踏面|디딤판
+Start thickness|起點厚度|始点の厚さ|시작 두께
+End thickness|終點厚度|終点の厚さ|끝 두께
+Components|構件|部材|부재
+Components Filter|構件篩選|部材の絞り込み|부재 필터
+Building|建築|建物|건물
+Levels|樓層|階|층
+Cut plane height|切割高度|切断高さ|절단 높이
+Voids|孔洞|穴|구멍
+Autoupdate|自動更新|自動更新|자동 갱신
+Parameter|參數|パラメータ|파라미터
+Depth|深度|深さ|깊이
+Height|高度|高さ|높이
+Width|寬度|幅|너비
+Loft|放樣|ロフト|로프트
+Isosurface|等值面|等値面|등치면
+Iso U|U 向結構線|U方向アイソカーブ|U 방향 아이소커브
+Iso V|V 向結構線|V方向アイソカーブ|V 방향 아이소커브
+Remove Empty|移除空項|空を除去|빈 항목 제거
+Level|層級|レベル|레벨
+va:Level|樓層|階|층
+k2:Floor|地板|床|바닥
+hu:Light|燈光|ライト|조명

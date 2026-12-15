@@ -45,18 +45,27 @@ UI=dict((a,[b,c]) for a,b,c in(l.rstrip('\n').split('|') for l in open(S+'/jk/ui
 G1X={int(l.split('|',1)[0]):l.rstrip('\n').split('|')[1:] for l in open(S+'/jk/g1.txt') if l.strip()};KA,R9=[[[*r[:2],r[2] if f=='r9' else int(r[2]),r[3:]] for r in (l.rstrip('\n').split('|') for l in open(f'{S}/jk/{f}.txt') if l.strip())] for f in('ka','r9')];PL=json.load(open(S+'/jk/pl.json'))
 assert not [i for i,r in enumerate(GH1) if not r[4] and i not in G1X]
 K2=json.load(open(S+'/jk/k2.json'));KT=[l.rstrip('\n').split('|') for l in open(S+'/jk/k2.txt') if l.strip()];assert len(K2)==len(KT)
+BK=json.load(open(S+'/jk/bk/bk.json'));P3=lambda f:{r[0]:r[1:] for r in (l.rstrip('\n').split('|') for l in open(f'{S}/jk/bk/{f}.txt') if l.strip())};PAR,BC=P3('par'),P3('cat')
+assert all(len(v)==3 for v in [*PAR.values(),*BC.values()]),[k for k,v in [*PAR.items(),*BC.items()] if len(v)!=3]
+# g1io.txt 依 cmp.json 的分類順序一顆一段，? 代表尚未收錄
+GIO={};GS={}
+for i,r in enumerate(GH1): GS.setdefault(r[2]+'>'+r[3],[]).append(i)
+for l in open(S+'/jk/g1io.txt'):
+  g,v=l.rstrip('\n').split(': ',1);v=re.sub(r'\{(\d);x\}',r'{\1,x}',v) if 'Entwine' not in v else v;A=[a.strip() for a in re.sub(r'\{(\d);x\}',r'{\1}',v).split(';')]
+  assert len(A)==len(GS[g]),(g,len(A),len(GS[g]));GIO.update({i:a for i,a in zip(GS[g],A) if a!='?'})
 st=0
 D=[[x[0],x[1],'','',*x[4:]] for x in D]
-data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAMES='+j([[k,''] for k in N])+',FACT='+j(['']*len(F))+',UI='+j(UI)+',RUN='+j(RUN)+',GH1='+j(GH1)+',G1X='+j(G1X)+',KA='+j(KA)+',R9='+j(R9)+',PL='+j(PL)+',K2='+j(K2)+',K2X='+j([[r[a:a+2] for r in KT] for a in(1,3,5)])+',\nLX=[\n'+',\n'.join(map(j,LX))+'],\nDATA=[\n'+',\n'.join(map(j,D))+'\n];\n')
+data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAMES='+j([[k,''] for k in N])+',FACT='+j(['']*len(F))+',UI='+j(UI)+',RUN='+j(RUN)+',GH1='+j(GH1)+',G1X='+j(G1X)+',KA='+j(KA)+',R9='+j(R9)+',PL='+j(PL)+',K2='+j(K2)+',K2X='+j([[r[a:a+2] for r in KT] for a in(1,3,5)])+',BR='+j(BK)+',PAR='+j(PAR)+',BC='+j(BC)+',GIO='+j(GIO)+',\nLX=[\n'+',\n'.join(map(j,LX))+'],\nDATA=[\n'+',\n'.join(map(j,D))+'\n];\n')
 R=lambda f:open(f'{S}/site/{f}').read()
 # engine.js 整份包在 { } 裡；k2.js 要用到它的函式，所以放進同一個區塊
 eng=R('engine.js');assert eng[:2]=='{\n'
-app='\n'.join([*map(R,['i18n.js','demo1.js','demo2.js','demo3.js','pages.js']),'{\n'+R('k2.js')+R('more.js')+eng[2:]])
+app='\n'.join([*map(R,['i18n.js','demo1.js','demo2.js','demo3.js','pages.js']),'{\n'+R('k2.js')+R('more.js')+R('book.js')+R('bdemo.js')+eng[2:]])
 # 檢查：介面用到的中文都有日韓文
 pg=open(S+'/site/page.html').read();need=set(re.findall(r"U\('([^']+)'",app))|set(re.findall(r'data-u[^>]*>(.*?)</(?:h1|a|span|button|p)>',pg))
 ex=open(S+'/site/pages.js').read();i=ex.index('EX=[');need|={t for t in re.findall(r"'([^']*)'",ex[i:]) if re.search('[一-龥]',t) and not re.match('.+ [XY]$|[XYZ] 比例',t)}|set(re.findall(r"[{,]([一-龥]+):\[",ex))
 k=open(S+'/site/k2.js').read();need|={t for t in re.findall(r"'([^'\n]*)'",k) if re.search('^[^`$<>]*[一-龥]',t) and '`' not in t}|set(re.findall(r"[{,]([一-龥]+):[\[f]",k))
 k=open(S+'/site/more.js').read();need|={t for t in re.findall(r"'([^'\n]*)'",k) if re.search('[一-龥]',t) and not re.search('[`$<>]',t)}|{r[0] for r in KA+R9+PL if re.search('[一-龥]',r[0])}
+k=open(S+'/site/book.js').read()+open(S+'/site/bdemo.js').read();need|=set(re.findall(r"[{,]([一-龥]+):[\[tf]",k))|{t for t in re.findall(r"'([^'\n]*)'",k) if re.search('[一-龥]',t) and not re.search('[`$<>]|一-龥',t)}
 need|=set(re.findall(r"U\('([^']+)'",open(S+'/site/print.js').read()))
 print('\n'.join(sorted(need-set(UI)-set(RUN))))
 assert not need-set(UI)-set(RUN),need-set(UI)-set(RUN)

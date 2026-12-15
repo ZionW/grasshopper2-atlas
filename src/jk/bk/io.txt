@@ -1,0 +1,180 @@
+ef|Annotations|DeconstructDimension|Dimension>Value*,Text*,Plane*,Points*,Style*
+ef|Annotations|DeconstructHatch|Hatch>Hatch Geometry*,Boundary*,Name*,Scale*,Rotation*
+ef|Annotations|DeconstructText|Text Object>Text,Plane,Height,Justification
+ef|Annotations|DefineAngularDimension|Origin,Point 1,Point 2,Offset?,Flip?,Dimension style?,Overwrite Text?>Dimension
+ef|Annotations|DefineHatch|Curve*,Pattern?,Rotation?,Scale?>Hatch
+ef|Annotations|DefineLeader|Text,Points*,Plane?,Dimension Style?>Leaders
+ef|Annotations|DefineLinearDimension|Point 1,Point 2,Plane?,Offset,Dimension style?,Overwrite Text?>Dimension
+ef|Annotations|DefineRadialDimension|Center,Tip,Dimension Point,Dimension Plane,Dimension Style?,Overwrite Text?>Dimension
+ef|Annotations|DefineTextDot|Text,Location,Font?,Size?>TextDot
+ef|Annotations|DefineTextObject|Text,Plane?,Dimension Style?>Text
+ef|Attributes|AttachAttributes|Geometry,Attributes>Attributed Geometry
+ef|Attributes|AttributesFromJSON|JSON String>Attributes
+ef|Attributes|AttributesToJSON|Geometry>JSON
+ef|Attributes|DefineColor|Color?,Source?>Color
+ef|Attributes|DetachAttributes|Geometry>Geometry,Attributes
+ef|Attributes|EleFrontAttributes|Attributes?,Keys*?,Values*?,Name?,Layer?,Colour Source?,Object Colour?,Material Source?,Material Name?,Linetype?,Print Colour?,Print Width?,Print Colour Source?>Attributes,Keys*,Values*,Name,Layer,Colour Source,Display Colour,Material Source,Material Name,Linetype,Print Colour,Print Width,Print Colour Source
+ef|Attributes|GetAllKeysValues|Attributes>Keys*,Values*,BakeName*
+ef|Attributes|GetRhinoAttributes|Geometry>Name,Layer,Color,Material Name,Source File
+ef|Attributes|GetUserValue|Geometry,Key*>Values
+ef|Attributes|ModifyRhinoObjectAttributes|Referenced Object,Attributes,Activate?>Message
+ef|Attributes|RemoveUserText|Geometry,Activate?>Success
+ef|Bake|BakeLayers|Layers,Bake?>Message*
+ef|Bake|BakeObjects|Geometry+,Attributes+?,BakeName?,Bake Settings?,Bake?>Message*,Ghosts*
+ef|Bake|BakeSettings|Auto-Push Block Definition?,Auto-Manifest Ghost Geometry?,Block Names Handling?,DimStyle Name Handling?,Material Name Handling?>Bake Settings
+ef|Blocks|DefineLinkedBlock|Path of Folder,Block Name>Block Definition*
+ef|Blocks|ExplodeBlock|Block>Name,Transform,Geometry*
+ef|Blocks|InsertBlock|Block Name,Plane>Block
+ef|Blocks|ListBlocksInDocument|>Name
+ef|Blocks|PushBlockDefinitions|Objects+,Activate?>Objects+,Message*
+ef|Files|DeconstructFilePath|FilePath>Folder,File Name,File Name with Extension
+ef|Files|ExporttoRhinoFile|Destination,Rhino Object*,Base Plane?>Output Messages
+ef|Files|GetCurrentFile|>Folder,File Name,Worksession
+ef|Files|ListFiles|Folder,Search Mask?>Files*
+ef|Filter|FilterByLayer|Layer,Geometry*>Excluded Geometry*,Included Geometry*
+ef|Filter|FilterByName|Name,Geometry*>Excluded Geometry*,Included Geometry*
+ef|Filter|FilterbyType|Object Type,Geometry*>Excluded Geometry*,Included Geometry*
+ef|Filter|FilterbyUserAttributes|Key*,Val*,Attributes*>Geometry+
+ef|Filter|SortByKey|Attributes+,Key 1>Sorted Objects+,Values+
+ef|Reference|DeconstructGhost|Ghost Geometry>Guids,Source File,Attributes
+ef|Reference|InteractwithRhinoObject|Object Guid+,Activate?>
+ef|Reference|ManifestGhostGeometry|Ghost Geometry>Geometry
+ef|Reference|ReferenceBlockbyName|Block Name>Block Instances*
+ef|Reference|ReferencebyBakeName|BakeName,Key*,Val*>Geometry*
+ef|Reference|ReferencebyKeyValue|Key*,Val*>Geometry*
+ef|Reference|ReferencebyLayer|Layer name>Geometry*
+ef|Reference|ReferencebyName|Object Name>Geometry*
+ef|Reference|ReferencebyType|Object Type>Geometry*
+ef|Trees|CleanParallel|Primary Data+,Secondary Data 1+?>Primary Data+,Secondary Data 1+
+ef|Trees|CreateTree|Data+,Path+,Ensure+?>Data+
+ef|Trees|GetMatchingBranches|Primary Data+,Secondary Data 1+?>Primary Data+,Secondary Data 1+
+ef|Trees|GraftParallel|Primary Data+,Secondary Data 1+?>Primary Data+,Secondary Data 1+
+ef|Trees|ShiftMatch|Guide Tree+,Secondary Data 1+?>Guide Tree+,Secondary Data 1+
+ef|Trees|ShiftToDepth|Tree+,Depth>Shifted Tree+
+de|Type|Volume|Volume>Volume
+de|Type|Volume Settings|Volume Settings>Volume Settings
+de|Type|Mask Volume|Mask>Mask
+de|Convert|Curve To Volume|Curves*,Curve Radius*,Settings>Volume
+de|Convert|Mesh to Volume|Mesh,Settings>Volume
+de|Convert|Points To Volume|Points*,Point Radius*,Settings>Volume
+de|Convert|Create Settings|Voxel Size,Bandwidth,Isovalue,Adaptivity>Volume Settings
+de|Convert|Volume to Mesh|Volume,Volume Settings>Mesh
+de|Intersect|Volume Union|Volumes*>Result
+de|Intersect|Volume Difference|Volume A,Volumes B*>Result
+de|Intersect|Volume Intersection|Volume A,Volumes B*>Result
+de|Filters|Offset Volume|Volume,Distance,Mask?>Volume
+de|Filters|Smooth Volume|Volume,Width,Type,Iterations,Mask?>Volume
+de|Filters|Volume Blend|Volume A,Volume B,Parameter,End,Mask?>Result
+de|Filters|Create Mask|Volume,Min Value,Max Value,Mask Invert>Mask
+de|Analysis|Volume Closest Point|Volume,Points*>Closest Points*
+de|IO|Read Volume|File Path,Read?>Volume
+de|IO|Write Volume|Volume,File Path,Write?>
+an|Classic|Loop Start|Repeat,Trigger?,Data 0+>>,Counter,Data 0+
+an|Classic|Loop End|<,Exit?,Data 0+>Data 0+
+an|Fast|Fast Loop Start|Iterations,Data 0+>>,Counter,Data 0+
+an|Fast|Fast Loop End|<,Exit?,Data 0+>Data 0+
+an|Internalized|Loop Input|>>,Counter,Data 0+
+an|Internalized|Loop Output|<,Exit?,Data 0+>
+an|Internalized|Run Loop|Iterations,Data 0+>Data 0+
+an|Util|Browse History|Iteration,Data 0+>Data 0+
+an|Util|Password|Password>
+an|Util|Time Buffer|Data+,ms>Data+
+co|Cocoon|Cocoon|Charges*,Iso,Cell Size,Execute>Mesh,Refinement Data
+co|Cocoon|Point Charge|Point,Radius,Strength>Point Charge
+co|Cocoon|Curve Charge|Curve,Radius,Strengths*>Curve Charge
+co|Cocoon|Curve Group Charge|Curves*,Radius,Strengths*>Curve Charge
+co|Cocoon|Brep Charge|Brep,Radius,Strengths>Charge
+co|Cocoon|Refine|Refinement data,Samples,Sample Size,Sample Tolerance,Laplacian smoothing,Valence passes,SubD,Execute>Mesh
+bi|Util|Bifocals|>
+ef|Attributes|EleFrontLayer|Layer?,Layer Names*?,Hidden?,Locked?,Display Colour?,Material Name?,Linetype?,Print Colour?,Print Width?>Layer,Layer Names*,Hidden,Locked,Display Colour,Material Name,Linetype,Print Colour,Print Width
+ef|Bake|BakeObjectsToFile|FilePath,Geometry*,Attributes*?,BakeName?,Bake Settings?,Bake?>Guids*
+ef|Blocks|DefineEmbeddedBlock|Geometry*,Attributes*?,Block Name,Base Plane>Block Definition
+ef|Blocks|GetBlockInfo|Block>Name,Plane,Transform,Block Type,FilePath,Active
+ef|Files|ExportGeneric|Folder Path,File Name,File Extension,Rhino Objects*?,Axis System?,Export Scheme?,Export>Output Messages
+ef|Files|MergeRhinoFiles|Source Files*,Destination,Block Name Handling?,DimStyle Name Handling?>Output Messages
+ef|Files|ModifyRhinoFile|File to Modify,Objects to Add*?,Objects to Delete*?,Block Name Handling?,DimStyle Name Handling?>Output Messages
+va|Params|VisualARQ Pipeline|>
+va|Params|Object Param|>VisualARQ Object*
+va|Params|Wall Param|>Wall*
+va|Params|Wall style Param|>Wall Style*
+va|Walls|Wall|Wall path curve,Options?>Wall
+va|Walls|Wall Options|Wall Style,Wall Alignment,Wall Alignment Offset,Wall Height>Options
+va|Walls|Wall Alignment|>
+va|Walls|Wall Style|Name,Layers*,Height,Wrapping at ends,Wrapping at openings>Wall Style
+va|Walls|Wall Layer|Name,Thickness,Core,Wrapping at ends,Wrapping at openings>Wall Layer
+va|Walls|Wall From Solid|>
+va|Walls|Wall Extend|>
+va|Walls|Curtain Wall Extend|>
+va|Walls|Curtain Wall Fixed Dimension Cell|>
+va|Walls|Curtain Wall Frame/Mullion|>
+va|Walls|Deconstruct Wall|Wall>Wall path curve,Options
+va|Walls|Deconstruct Wall Options|Options>Wall Style,Wall Alignment,Wall Alignment Offset,Wall Height
+va|Walls|Deconstruct Wall Style|Wall Style>Name,Layers*,Height,Wrapping at ends,Wrapping at openings
+va|Walls|Deconstruct Wall Layer|Wall Layer>Name,Thickness,Core,Wrapping at ends,Wrapping at openings
+va|Walls|Deconstruct Curtain Wall Fixed Dimension Cell|>
+va|Openings|Door|Wall,Insertion Point,Options?>
+va|Openings|Door Options|Door Style,Profile,Door Alignment,Alignment Offset,Aperture,Elevation,Max Aperture,Cut Depth>
+va|Openings|Door Style|>
+va|Openings|Door Alignment|>
+va|Openings|Window Options|Max Aperture,Cut Depth>
+va|Openings|Window Leaf Glass|>
+va|Openings|Handle|>
+va|Openings|Deconstruct Door Options|>Max Aperture,Cut Depth
+va|Openings|Deconstruct Window Options|>Max Aperture,Cut Depth
+va|Openings|Deconstruct Window Leaf Glass|>
+va|Columns & Beams|Column|Insertion Point,Options?>
+va|Columns & Beams|Column Options|Column Style,Profile,Column Alignment,Alignment Offset,Rotation,Height,Insert Mark,Mirrored>
+va|Columns & Beams|Column Style|>
+va|Columns & Beams|Column Alignment|>
+va|Columns & Beams|Beam Options|Profile Mirrored,Alignment Offset>
+va|Columns & Beams|Deconstruct Beam|>
+va|Columns & Beams|Deconstruct Beam Options|>Profile Mirrored,Alignment Offset
+va|Columns & Beams|Deconstruct Column Options|>Insert Mark,Mirrored
+va|Slabs & Roofs|Slab|Boundary curve,Options?>
+va|Slabs & Roofs|Slab Options|Slab Style,Alignment,Thickness,Edge Cut>
+va|Slabs & Roofs|Slab Add Boundary|>
+va|Slabs & Roofs|Slab Subtract Boundary|Slab,Boundary curve>
+va|Slabs & Roofs|Slab Subtract Stair Clearance|Slab,Stair,Clearance height>
+va|Slabs & Roofs|Roof Options|Top Cut Height>
+va|Slabs & Roofs|Roof Style|>
+va|Slabs & Roofs|Deconstruct Slab Options|>Thickness,Edge Cut
+va|Slabs & Roofs|Deconstruct Roof|>
+va|Stairs|Stair|Stair path,Options?>
+va|Stairs|Stair Options|Stair Style,Stair Alignment,Height,Width,Step Count,Tread,Start thickness,End thickness>
+va|Stairs|Stair Style|Name,Components*>
+va|Stairs|Stair Slab|Name,Thickness>
+va|Levels & Spaces|Building|Name,Elevation,Levels*>Building
+va|Levels & Spaces|Level|Name,Elevation,Cut plane height>Level
+va|Levels & Spaces|Space Options|Height>
+va|Levels & Spaces|Deconstruct Building|Building>Name,Elevation,Levels*
+va|Levels & Spaces|Deconstruct Level|Level>Name,Elevation,Cut plane height
+va|Profiles|Rectangular Profile|Name,Width,Height>Profile
+va|Profiles|Custom Profile|Curve,Voids*?>Profile
+va|Profiles|Decompose Profile|Profile>Name,Surfaces*,Curves*
+va|Documentation|Create Section View|>
+va|Documentation|Section View Options|Autoupdate>
+va|Documentation|Deconstruct Section View Options|>Autoupdate
+va|Documentation|Plan View|>
+va|Documentation|Guide|>
+va|Documentation|Create Hatch|>
+va|Documentation|Hatch Options|>
+va|Documentation|Hatch Explode|>Curves*
+va|Documentation|Text Create|>
+va|Documentation|Text Style|>
+va|Documentation|Text Explode|>
+va|Data|VisualARQ Explode|VisualARQ Object,Components Filter?>Breps*
+va|Data|Get Value|VisualARQ Object,Parameter>Value
+va|Data|Set Value|VisualARQ Object,Parameter,Value>VisualARQ Object
+va|Data|Get Property Names|>
+va|Data|Update Property|>
+va|Data|New Parameter|>
+va|Data|Parameter Options|>
+va|Data|Deconstruct Parameter Options|>
+va|Data|Is Kind Of?|>
+va|Data|VisualARQ Area|VisualARQ Object>Area
+va|Data|VisualARQ Volume|VisualARQ Object>Volume
+va|Data|VisualARQ Thickness|>
+va|Data|IFC Type|>
+va|Data|IFC Tag|>
+va|Data|Block Definition|>
+va|Data|Block Instance|>
