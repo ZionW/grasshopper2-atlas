@@ -1,7 +1,10 @@
-// 用法：node pdf.mjs <index.html 網址> <輸出資料夾> <公開網址> [語言] [專區,專區]；需要 Chrome 與 Node 22
-import {spawn} from 'node:child_process';import fs from 'node:fs';import {dirname} from 'node:path';import {fileURLToPath} from 'node:url';
-const [url,out,site]=process.argv.slice(2),D=dirname(fileURLToPath(import.meta.url)),prof=fs.mkdtempSync('/tmp/gh2pdf-');
-const ch=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--remote-debugging-port=9377','--user-data-dir='+prof,'--no-first-run','about:blank'],{stdio:'ignore'});
+// 用法：node pdf.mjs <index.html 網址> <輸出資料夾> <公開網址> [語言] [專區,專區]；需要 Chrome（Windows 也可用 Edge）與 Node 22
+// 瀏覽器路徑可用環境變數 CHROME 指定
+import {spawn} from 'node:child_process';import fs from 'node:fs';import os from 'node:os';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
+const [url,out,site]=process.argv.slice(2),D=dirname(fileURLToPath(import.meta.url)),prof=fs.mkdtempSync(join(os.tmpdir(),'gh2pdf-'));
+const PF=[process.env.PROGRAMFILES,process.env['PROGRAMFILES(X86)'],process.env.LOCALAPPDATA].filter(Boolean),
+BR=process.env.CHROME||(process.platform==='win32'?[...PF.map(p=>join(p,'Google/Chrome/Application/chrome.exe')),...PF.map(p=>join(p,'Microsoft/Edge/Application/msedge.exe'))].find(p=>fs.existsSync(p)):'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+const ch=spawn(BR,['--headless=new','--remote-debugging-port=9377','--user-data-dir='+prof,'--no-first-run','about:blank'],{stdio:'ignore'});
 try{let t;for(let i=0;i<60&&!t;i++){await new Promise(r=>setTimeout(r,250));t=await fetch('http://127.0.0.1:9377/json').then(r=>r.json()).then(a=>a.find(x=>x.type==='page')).catch(()=>0)}
 const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let n=0;const W={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')console.log(m.params.args.map(a=>a.value??a.description).join(' '));W[m.id]?.(m)};const cmd=(method,params={})=>new Promise((ok,no)=>{const id=++n;W[id]=m=>m.error?no(Error(JSON.stringify(m.error))):ok(m.result);ws.send(JSON.stringify({id,method,params}))});
 await cmd('Runtime.enable');await cmd('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});
@@ -10,4 +13,4 @@ for(const [l,k] of ['zh','ja','ko'].entries()){if(process.argv[5]&&process.argv[
 console.log(k,await ev(`const PCSS=${JSON.stringify(fs.readFileSync(D+'/site/print.css','utf8'))},SITE=${JSON.stringify(site)};${fs.readFileSync(D+'/site/print.js','utf8').trim()}(${l})`));
 for(const z of Z){if(process.argv[6]&&!process.argv[6].split(',').includes(z||'all'))continue;await ev(`gh2zone('${z}')`);const p=await cmd('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,generateDocumentOutline:true,generateTaggedPDF:false,transferMode:'ReturnAsStream'}),o=out+(z?`/pdf/gh2-atlas-${z}-${k}.pdf`:`/grasshopper2-atlas-${k}.pdf`),B=[];for(;;){const c=await cmd('IO.read',{handle:p.stream,size:1<<20});B.push(Buffer.from(c.data,c.base64Encoded?'base64':'utf8'));if(c.eof)break}const b=Buffer.concat(B);fs.writeFileSync(o,b);const v=[(b.toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g)||[]).length,+(b.length/1e6).toFixed(1)];(N[z||'all']??={})[k]=v;console.log(k,z||'all',...v)}}
 fs.writeFileSync(P,JSON.stringify(N))
-}finally{ch.kill();await new Promise(r=>setTimeout(r,500));fs.rmSync(prof,{recursive:true,force:true})}
+}finally{ch.kill();await new Promise(r=>setTimeout(r,500));try{fs.rmSync(prof,{recursive:true,force:true,maxRetries:10,retryDelay:300})}catch{}}

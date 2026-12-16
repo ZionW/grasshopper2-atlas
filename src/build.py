@@ -44,6 +44,8 @@ assert all(len(s)==len(SUB) for s in SJ)
 UI=dict((a,[b,c]) for a,b,c in(l.rstrip('\n').split('|') for l in open(S+'/jk/ui.txt') if l.strip()));RUN=json.load(open(S+'/jk/runs.json'));GH1=json.load(open(S+'/cmp.json'))['rows']
 G1X={int(l.split('|',1)[0]):l.rstrip('\n').split('|')[1:] for l in open(S+'/jk/g1.txt') if l.strip()};KA,R9=[[[*r[:2],r[2] if f=='r9' else int(r[2]),r[3:]] for r in (l.rstrip('\n').split('|') for l in open(f'{S}/jk/{f}.txt') if l.strip())] for f in('ka','r9')];PL=json.load(open(S+'/jk/pl.json'))
 assert not [i for i,r in enumerate(GH1) if not r[4] and i not in G1X]
+# kaio.json：Karamba 3.1.60921 在 Rhino 9 實機讀出的輸入輸出與下拉選單模式
+KAIO=json.load(open(S+'/jk/kaio.json'));assert {r[1] for r in KA}==set(KAIO),{r[1] for r in KA}^set(KAIO)
 K2=json.load(open(S+'/jk/k2.json'));KT=[l.rstrip('\n').split('|') for l in open(S+'/jk/k2.txt') if l.strip()];assert len(K2)==len(KT)
 BK=json.load(open(S+'/jk/bk/bk.json'));P3=lambda f:{r[0]:r[1:] for r in (l.rstrip('\n').split('|') for l in open(f'{S}/jk/bk/{f}.txt') if l.strip())};PAR,BC=P3('par'),P3('cat')
 assert all(len(v)==3 for v in [*PAR.values(),*BC.values()]),[k for k,v in [*PAR.items(),*BC.items()] if len(v)!=3]
@@ -55,7 +57,7 @@ for l in open(S+'/jk/g1io.txt'):
   assert len(A)==len(GS[g]),(g,len(A),len(GS[g]));GIO.update({i:a for i,a in zip(GS[g],A) if a!='?'})
 st=0
 D=[[x[0],x[1],'','',*x[4:]] for x in D]
-data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAMES='+j([[k,''] for k in N])+',FACT='+j(['']*len(F))+',UI='+j(UI)+',RUN='+j(RUN)+',GH1='+j(GH1)+',G1X='+j(G1X)+',KA='+j(KA)+',R9='+j(R9)+',PL='+j(PL)+',K2='+j(K2)+',K2X='+j([[r[a:a+2] for r in KT] for a in(1,3,5)])+',BR='+j(BK)+',PDF='+j(json.load(open(S+'/jk/pdf.json')))+',PAR='+j(PAR)+',BC='+j(BC)+',GIO='+j(GIO)+',\nLX=[\n'+',\n'.join(map(j,LX))+'],\nDATA=[\n'+',\n'.join(map(j,D))+'\n];\n')
+data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAMES='+j([[k,''] for k in N])+',FACT='+j(['']*len(F))+',UI='+j(UI)+',RUN='+j(RUN)+',GH1='+j(GH1)+',G1X='+j(G1X)+',KA='+j(KA)+',KAIO='+j(KAIO)+',R9='+j(R9)+',PL='+j(PL)+',K2='+j(K2)+',K2X='+j([[r[a:a+2] for r in KT] for a in(1,3,5)])+',BR='+j(BK)+',PDF='+j(json.load(open(S+'/jk/pdf.json')))+',PAR='+j(PAR)+',BC='+j(BC)+',GIO='+j(GIO)+',\nLX=[\n'+',\n'.join(map(j,LX))+'],\nDATA=[\n'+',\n'.join(map(j,D))+'\n];\n')
 R=lambda f:open(f'{S}/site/{f}').read()
 # engine.js 整份包在 { } 裡；k2.js 要用到它的函式，所以放進同一個區塊
 eng=R('engine.js');assert eng[:2]=='{\n'

@@ -168,3 +168,18 @@ al('g1','Pattern Hatch|Gradient Hatch|Hatch','DefineHatch','ef');al('g1','Linear
 ['Line | Plane','Plane | Plane','Plane | Plane | Plane'].forEach(n=>BG.g1[n]=BG.g1['Plane Region']);
 g1('Split Brep|Split Brep Multiple|Split with Brep|Split with Breps|Trim with Brep|Trim with Breps|Boundary Volume','Solid Difference');g1('Make2D|Make2D Parallel View','Parallel View');g1('Make2D Perspective View','Perspective View');g1('Line + Line','Plane 3 Points');g1('Adjust Plane|Align Plane','Align Planes');g1('Point In Trim|Shape In Brep','Surface Containment');g1('SubD Control Polygon|SubD Edges|SubD Vertices','SubD From Box');
 al('g1','Text Tag 3D','DefineTextObject','ef');al('g1','Annotation Dot','DefineTextDot','ef');al('g1','Align Vertices','removeDuplicatePts','k2');
+// ---------- 補外掛圖例：依公開的分類標準與公式自行撰寫，不是外掛的計算結果 ----------
+// UTCI 熱壓力分級與 PET 熱感受分級（以 °C 為上限，由冷到熱）
+const UTC=[[-40,'極端冷壓力'],[-27,'非常強的冷壓力'],[-13,'強烈冷壓力'],[0,'中度冷壓力'],[9,'輕微冷壓力'],[26,'沒有熱壓力'],[32,'中度熱壓力'],[38,'強烈熱壓力'],[46,'非常強的熱壓力'],[1e9,'極端熱壓力']],
+PETC=[[4,'很冷'],[8,'冷'],[13,'涼'],[18,'微涼'],[23,'舒適'],[29,'微暖'],[35,'暖'],[41,'熱'],[1e9,'很熱']];
+bd('lb','l','UTCI Comfort|UTCI Comfort Parameters',{'UTCI (°C)':[20,-45,50,.5],'舒適下限 (°C)':[9,0,20,.5],'舒適上限 (°C)':[26,15,40,.5]},V=>{const[u,a,b]=Object.values(V),c=u<a?-1:u>b?1:0;return{in:[],out:[['是否舒適',[c?0:1]],['冷熱狀態',[c]],['熱壓力分級',[UTC.find(([t])=>u<t)[1]]]]}});
+bd('lb','l','PET Comfort',{'PET (°C)':[20,-5,50,.5]},V=>{const p=Object.values(V)[0],i=PETC.findIndex(([t])=>p<t);return{in:[],out:[['熱感受',[PETC[i][1]]],['分級編號',[i-4]],['是否舒適',[i===4?1:0]]]}});
+// ASHRAE 169 的熱分區：先看 CDD10，再看 HDD18
+bd('hb','l','Construction Set by Climate',{'HDD18 (°C·日)':[1500,0,9000,50],'CDD10 (°C·日)':[3000,0,7000,50]},V=>{const[h,c]=Object.values(V),z=c>5000?1:c>3500?2:h<=2000?3:h<=3000?4:h<=4000?5:h<=5000?6:h<=7000?7:8;return{in:[],out:[['ASHRAE 氣候分區',[z]],['判斷依據',[c>3500?'CDD10':'HDD18']]]}});
+// 鼓風門測試換算：q = q測試 ×（平常壓差 ÷ 測試壓差）^ 流量指數
+bd('hb','l','Blower Pressure Converter',{'測試壓差 (Pa)':[75,10,100,1],'測試時的滲漏量 (L/s·m²)':[.3,.1,3,.05],流量指數:[.65,.5,1,.01],'平常壓差 (Pa)':[4,1,10,.5]},V=>{const[p,q,n,t]=Object.values(V);return{in:[],out:[['平常壓差下的滲漏量 (L/s·m²)',[+(q*(t/p)**n).toFixed(4)]]]}});
+bd('hb','l','Type Limit',{下限:[0,-10,10,.5],上限:[1,0,30,.5],數值類型:['連續','離散']},V=>{const A=[0,.25,.5,1,1.5,24];return{in:[['排程數值',A]],out:[['是否符合限制',A.map(x=>x>=V.下限&&x<=V.上限&&(!V.數值類型||Number.isInteger(x))?'符合':'不符合')]]}});
+bd('hb','2','Properties by Guide Surface',{},[[-50,-20],[20,35]],(g,V,P)=>{const[a,b]=P,x0=min(a[0],b[0]),x1=max(a[0],b[0]),y0=min(a[1],b[1]),y1=max(a[1],b[1]);let n=0;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const x=-80+i*40,y=-45+j*30,R=[[x+2,y+2],[x+38,y+2],[x+38,y+28],[x+2,y+28]],c=[x+20,y+15];if(c[0]>=x0&&c[0]<=x1&&c[1]>=y0&&c[1]<=y1){n++;g.f(R,.35)}g.l([...R,R[0]])}g.l([[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]],'h');g.t(UU('{} 個房間在導引面內，套用新屬性',n))});
+// Human：把攤平的資料依樣板還原成資料樹；圖片與 Base64 字串互轉
+bd('hu','l','Reinstate Tree',{第一枝數量:[2,0,4,1],第二枝數量:[3,0,4,1]},V=>{const a=V.第一枝數量,b=V.第二枝數量,D=N(a+b+1,i=>i*10);return{in:[['攤平的資料',D]],out:[['{0;0}',D.slice(0,a)],['{0;1}',D.slice(a,a+b)],['{0;2}',D.slice(a+b)]]}});
+bd('hu','l','Serialize Image to String|Deserialize Image from String',{'圖片檔大小 (位元組)':[1200,3,6000,3]},V=>({in:[],out:[['Base64 字串長度',[4*Math.ceil(Object.values(V)[0]/3)]],['範例：位元組 71、72、65',[btoa('GHA')]]]}));

@@ -4,13 +4,16 @@ let B;const BK={},BG={},PBK=['lb','hb','de','co','hu','ef','an','bi','va'],
 BN={g1:'Grasshopper 1',k2:'Kangaroo 2',ka:'Karamba3D',lb:'Ladybug',hb:'Honeybee',de:'Dendro',co:'Cocoon',hu:'Human',ef:'EleFront',an:'Anemone',bi:'Bifocals',va:'VisualARQ 3'},
 pn=(e,b)=>{if(PAR[b+':'+e])return PAR[b+':'+e][LG];const f=k=>PAR[k]?.[LG]??(ZH[k]!==k?ZH[k]:undefined),m=/^(.*?)[ _]?([A-Z]|\d+)$/.exec(e);return f(e)??(m&&f(m[1])?f(m[1])+' '+m[2]:e)},
 pio=(s,o,k)=>{const q=s.length>1&&s.endsWith('?'),t=q?s.slice(0,-1):s,m=/^(.+)([*+])$/.exec(t),e=m?m[1]:t,a=m?m[2]==='*'?'清單':'資料樹':'單項',L=k==='lb'||k==='hb',f=k==='k2'?[]:L?o?[]:[a,/^_.*_$/.test(e)?'有預設值':e[0]==='_'?'必填':'選填']:k==='g1'||k==='va'?[a,q&&'選填']:[a,q?'選填':!o&&(k==='hu'||k==='ef')&&'必填'];
-return[o,e,/^[<>]$/.test(e)?U('迴圈連線'):pn(L?e.replace(/^_+|_+$/g,''):e,k),f.filter(Boolean).map(x=>U(x)).join(U('、'))]},
+return[o,e,/^[<>]$/.test(e)?U('迴圈連線'):k==='ka'?e:pn(L?e.replace(/^_+|_+$/g,''):e,k),f.filter(Boolean).map(x=>U(x)).join(U('、'))]},
 bl=s=>BC[s]?.[LG]??SUB[s]??s,
 mkb=(k,R,x)=>{const s={},D=R.map(r=>{let i=k+'.'+(r[0].toLowerCase().replace(/[^a-z0-9ö]+/g,'-').replace(/^-|-$/g,'')||'x');i+=(s[i]=(s[i]??0)+1)>1?'-'+s[i]:'';return[i,r[0],r[1],r[2],r[3],r[4],[...r[5].map(p=>pio(p,0,k)),...r[6].map(p=>pio(p,1,k))],r[7]||'']}),CN=[...new Set(D.map(d=>d[4]))];
 BK[k]={k,n:BN[k],h:k+'.list-',D,CN,C:Object.fromEntries(CN.map(c=>[c,[bl(c)]])),S:Object.fromEntries(D.map(d=>[d[5],bl(d[5])])),IX:new Map(D.map((d,i)=>[d[0],i])),EN:Object.fromEntries(D.map((d,i)=>[d[1],i])),g:d=>bgg(k,d[1])??[],ic:()=>'',ex:()=>'',...x}},
 GSP=t=>t?t.split('>').map(a=>a.split(',').map(x=>x.trim()).filter(Boolean)):[[],[]],
 // BG 的值是圖例，或 [圖例,原名]（和別顆共用）
 bgg=(k,n)=>{const g=BG[k]?.[n];return g&&(Array.isArray(g)?g:[g,n])},
+// Karamba：3.1 的名稱找不到圖例時，改用 2.2 的舊名
+kag=n=>{const r=KA.find(r=>r[1]===n);for(const m of[n,...r[3][3].split(',')]){const q=m&&bgg('ka',m);if(q)return q}},
+KAX={rep:'在 Rhino 9（9.0.26300）實測時失敗：缺少 Microsoft.Extensions.Configuration 組件，沒有產生檔案。',saf:'實測時，斷面沒有名稱會讓匯出中止。請先在 Cross-section 的 Name 輸入填入名稱。'},
 // 官方對應優先；本站建議的對應也沿用圖例，S1 指定用第幾個
 S1={Centroid:1,Circumcentre:1,Incentre:1,Orthocentre:1,Barycentric:1,'Point On Curve':1,'Segment Lengths':1,'Set Union':1,'Mesh Sphere':1,InCircle:1},
 g1g=(r,i)=>{const A=r[4].filter(j=>G[DATA[j][1]]);return A[S1[r[0]]]??A[0]},
@@ -18,7 +21,8 @@ books=()=>{BK.g2={k:'',n:'Grasshopper 2',h:'list-',D:DATA,C:CAT,S:SUB,CN,IX,g:d=
 mkb('g1',GH1.map((r,i)=>[r[0],r[4].length&&!r[5]?DATA[r[4][0]][2]:r[0],g1d(i),r[2],r[3],...GSP(GIO[i]),r[1]]),{ic:i=>ic(1,i),g:d=>{const i=BK.g1.IX.get(d[0]),j=g1g(GH1[i],i);return bgg('g1',d[1])??(j===undefined?[]:[G[DATA[j][1]],DATA[j][1]])},
 ex:i=>{const r=GH1[i],j=g1g(r,i);return`${GIO[i]||r[2]==='Params'?`<p class=nt>${U(r[2]==='Params'?'參數類電池用來存放或輸入資料，輸入與輸出是同一種資料。':'輸入與輸出由 AI 依既有知識整理，沒有逐顆核對。名稱與畫布不同時，以畫布為準。')}</p>`:`<p class=nt>${U('這顆電池的輸入與輸出還沒收錄。')}</p>`}${bgg('g1',r[0])?.[1]!==r[0]&&(j!==undefined||bgg('g1',r[0]))?`<p class=nt>${U('小圖例沿用功能相近的電池，控制項名稱與操作可能和 GH1 不同。')}</p>`:''}${r[4].length?`<p class=nt>${U(r[5]?'可改用的 Grasshopper 2 電池（本站建議）：':'對應的 Grasshopper 2 電池：')}</p><p>${r[4].map(j=>gl(DATA[j][1])).join('')}</p>`:`<p class=nt>${U('Grasshopper 2 沒有直接對應的電池。')}</p>`}`}});
 mkb('k2',K2.map((r,i)=>[r[0],K2X[LG][i][0],K2X[LG][i][1],r[1],'',r[2],r[3]]),{ic:i=>ic(3,i),ex:i=>{const A=KS.map((x,j)=>[x,j]).filter(([x])=>x.g.split('|').includes(K2[i][0]));return A.length?`<p class=nt>${U('在這些即時模擬裡用到：')}${A.map(([x,j])=>`<a href="#k2-${j+1}">${U(x.n)}</a>`).join(U('、'))}</p>`:''}});for(const c of BK.k2.CN)BK.k2.C[c]=[U(KG[c])];
-mkb('ka',KA.map(r=>[r[1],r[1],r[3][LG],r[0],'',[],[]]),{ex:i=>`<p class=nt>${U(KA[i][2]?'需授權':'免費版可用')}${U('。')}${U('輸入與輸出等 Windows 版實機整理後補上。')}${BG.ka[KA[i][1]]?U('小圖例是網頁重寫的簡化示意，不是 Karamba 的計算結果，不能用於實際結構設計。'):''}</p>`});for(const c of BK.ka.CN)BK.ka.C[c]=[U(c)];
+mkb('ka',KA.map(r=>[r[1],r[1],r[3][LG],r[0],'',KAIO[r[1]].i,KAIO[r[1]].o]),{g:d=>kag(d[1])??[],ex:i=>{const r=KA[i],v=KAIO[r[1]].v,o=r[3][3].split(',').filter(n=>n&&n!==r[1]);
+return`<p class=nt>${U(r[2]?'已在 Rhino 9 的試用版實際執行。':'已確認能在 Rhino 9 載入，沒有實際執行。')}${U('試用版所有電池都能用，模型限 20 根樑、50 片板殼。')}${U('輸入與輸出名稱和畫布上的英文相同。')}${kag(r[1])?U('小圖例是網頁重寫的簡化示意，不是 Karamba 的計算結果，不能用於實際結構設計。'):''}</p>${r[3][4]?`<p class=nt>${U(KAX[r[3][4]])}</p>`:''}${o.length?`<p class=nt>${U('2.2 版的名稱：')}<span lang=en>${o.map(esc).join(', ')}</span></p>`:''}${v.length?`<p class=nt>${U('下拉選單可切換，輸入會跟著改變：')}</p><ul>${v.map(([u,p])=>`<li lang=en><b>${esc(u)}</b>　${p.map(x=>esc(x.replace(/[*+]?[?]$/,''))).join(', ')}</li>`).join('')}</ul>`:''}`}});for(const c of BK.ka.CN)BK.ka.C[c]=[U(c)];
 for(const k of PBK)mkb(k,BR.r[k].map((r,i)=>[r[0],BR.d[k][i][LG*2],BR.d[k][i][LG*2+1],r[2],r[3],r[4],r[5],r[1]]),{ex:i=>k==='va'&&!BK.va.D[i][6].length?`<p class=nt>${U('官方公開頁面沒有寫出這顆電池的輸入與輸出，所以沒有列出。')}</p>`:''})},
 // 總清單縮圖：畫成小電池，左右圓點數等於輸入與輸出數
 mcp=(i)=>{const d=B.D[i],n=o=>`<u>${'<s></s>'.repeat(min(9,d[6].filter(p=>p[0]===o).length))}</u>`;return`<span class=mc>${n(0)}<span>${B.ic(i)||`<b lang=en>${esc((d[7]||d[1]).slice(0,22))}</b>`}</span>${n(1)}</span>`},
