@@ -61,13 +61,13 @@ data=('const CAT='+j({k:[''] for k in CAT})+',SUB='+j({k:'' for k in SUB})+',NAM
 R=lambda f:open(f'{S}/site/{f}').read()
 # engine.js 整份包在 { } 裡；k2.js 要用到它的函式，所以放進同一個區塊
 eng=R('engine.js');assert eng[:2]=='{\n'
-app='\n'.join([*map(R,['i18n.js','demo1.js','demo2.js','demo3.js','pages.js']),'{\n'+R('k2.js')+R('more.js')+R('book.js')+R('bdemo.js')+R('bdemo2.js')+eng[2:]])
+app='\n'.join([*map(R,['i18n.js','demo1.js','demo2.js','demo3.js','demo4.js','pages.js']),'{\n'+R('k2.js')+R('more.js')+R('book.js')+R('bdemo.js')+R('bdemo2.js')+R('bdemo3.js')+eng[2:]])
 # 檢查：介面用到的中文都有日韓文
 pg=open(S+'/site/page.html').read();need=set(re.findall(r"U\('([^']+)'",app))|set(re.findall(r'data-u[^>]*>(.*?)</(?:h1|a|span|button|p)>',pg))
 ex=open(S+'/site/pages.js').read();i=ex.index('EX=[');need|={t for t in re.findall(r"'([^']*)'",ex[i:]) if re.search('[一-龥]',t) and not re.match('.+ [XY]$|[XYZ] 比例',t)}|set(re.findall(r"[{,]([一-龥]+):\[",ex))
 k=open(S+'/site/k2.js').read();need|={t for t in re.findall(r"'([^'\n]*)'",k) if re.search('^[^`$<>]*[一-龥]',t) and '`' not in t}|set(re.findall(r"[{,]([一-龥]+):[\[f]",k))
 k=open(S+'/site/more.js').read();need|={t for t in re.findall(r"'([^'\n]*)'",k) if re.search('[一-龥]',t) and not re.search('[`$<>]',t)}|{r[0] for r in KA+R9+PL if re.search('[一-龥]',r[0])}
-k=open(S+'/site/book.js').read()+open(S+'/site/bdemo.js').read()+open(S+'/site/bdemo2.js').read();need|=set(re.findall(r"[{,]([一-龥]+):[\[tf]",k))|{t for t in re.findall(r"'([^'\n]*)'",k) if re.search('[一-龥]',t) and not re.search('[`$<>]|一-龥',t)}
+k=open(S+'/site/book.js').read()+open(S+'/site/bdemo.js').read()+open(S+'/site/bdemo2.js').read()+open(S+'/site/bdemo3.js').read();need|=set(re.findall(r"[{,]([一-龥]+):[\[tf]",k))|{t for t in re.findall(r"'([^'\n]*)'",k) if re.search('[一-龥]',t) and not re.search('[`$<>]|一-龥',t)}
 need|=set(re.findall(r"U\('([^']+)'",open(S+'/site/print.js').read()))
 print('\n'.join(sorted(need-set(UI)-set(RUN))))
 assert not need-set(UI)-set(RUN),need-set(UI)-set(RUN)
