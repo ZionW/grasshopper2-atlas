@@ -80,7 +80,9 @@ h+=`<a href="#${d[0]}">${B.k?mcp(i):`<span class=cap><img alt="" data-i=${i} wid
 R.innerHTML=h?h+'</div>':`<p>${U('找不到符合的電池，可改用英文名稱或功能描述搜尋。')} ${B.k?'':`<a href="#k2">${U('Kangaroo 2 專區')}</a>`}</p>`;$('#icnt').textContent=q?U('找到 {} 顆',R.querySelectorAll('a').length):U('{} {} 顆，點選可看輸入、輸出與圖例',icat?B.C[icat][0]:U('全部'),R.querySelectorAll('a').length.toLocaleString());
 R.querySelectorAll('img[data-i],.th').forEach(m=>io.observe(m));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===icat&&!q))};
 addEventListener('beforeprint',()=>document.querySelectorAll('#irows img:not([src])').forEach(m=>m.src=src(m.dataset.i)));
-let iy=0;addEventListener('scroll',()=>{if(document.body.classList.contains('idx'))iy=scrollY});
+// 清單很長，先跳到頂端附近再滑，否則平滑捲動會停在半路
+$('#up').onclick=()=>{scrollTo(0,Math.min(scrollY,1200));scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+let iy=0;addEventListener('scroll',()=>{$('#up').classList.toggle('on',scrollY>600);if(document.body.classList.contains('idx'))iy=scrollY});
 const useB=b=>{if(B===b)return;B=b;cur=0;cat=b.CN[0];icat='';ik='';iy=0;$('#q').value='';tabs();$('h1').textContent=U(b.k?'{} 圖鑑':'Grasshopper 2 電池圖鑑',b.n);$('#tot').textContent=U('{} 顆，其中 {} 顆有可操作的小圖例',b.D.length.toLocaleString(),b.D.filter(d=>b.g(d)[0]).length.toLocaleString())},
 // PDF：PB 留空表示和網頁放在同一處
 PB='',dla=(z,t=U('下載這個專區的 PDF'))=>{const[n,m]=PDF[z][LS[LG]];return`<a href="${PB}${z==='all'?'':'pdf/'}${z==='all'?'grasshopper2-atlas':'gh2-atlas-'+z}-${LS[LG]}.pdf" download>${t}</a> <small>${U('{} 頁',n)} · ${m} MB</small>`},
