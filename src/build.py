@@ -77,6 +77,18 @@ web='--web' in sys.argv;im,wh=json.load(open(S+'/caps.json'));assert len(wh)==le
 E=sorted(os.listdir(S+'/site/img'));
 if web: shutil.copytree(S+'/site/img',O+'/img',dirs_exist_ok=True)
 data+='const WH='+j(wh)+',EI='+j({f[:-5]:'img/'+f if web else 'data:image/webp;base64,'+base64.b64encode(open(S+'/site/img/'+f,'rb').read()).decode() for f in E})+(';\n' if web else ',IMG='+j(im)+';\n')
+# 外掛電池的實機外觀圖（cimg/ka_000.webp…）：網頁版才放，單檔版不放
+def wdim(f):
+  b=open(f,'rb').read(30);t=b[12:16]
+  if t==b'VP8X':return[1+int.from_bytes(b[24:27],'little'),1+int.from_bytes(b[27:30],'little')]
+  if t==b'VP8L':v=int.from_bytes(b[21:25],'little');return[1+(v&16383),1+(v>>14&16383)]
+  return[int.from_bytes(b[26:28],'little')&16383,int.from_bytes(b[28:30],'little')&16383]
+CI={}
+if web:
+  for f in sorted(os.listdir(S+'/site/cimg')):CI.setdefault(f[:2],[]).append(wdim(S+'/site/cimg/'+f))
+  shutil.copytree(S+'/site/cimg',O+'/cimg',dirs_exist_ok=True)
+assert not CI or (len(CI['ka'])==len(KA) and len(CI['va'])==len(BK['r']['va']))
+data+='const CI='+j(CI)+';\n'
 h=pg.replace('<script src="data.js"></script><script src="app.js"></script>','<script>\n'+data+'</script>\n<script>\n'+app+'\n</script>')
 open(O+'/index.html','w').write(h)
 if __name__=='__main__': print(len(h))

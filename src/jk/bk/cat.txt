@@ -84,3 +84,24 @@ Widget|小工具|ウィジェット|위젯
 Dimensions|尺寸標註|寸法|치수
 Graphs|圖表|グラフ|그래프
 Preview|預覽|プレビュー|미리보기
+Wall|牆|壁|벽
+Curtain Wall|帷幕牆|カーテンウォール|커튼월
+Beam|梁|梁|보
+Column|柱|柱|기둥
+Door|門|ドア|문
+Window|窗|窓|창
+Opening|開口|開口|개구부
+Stair|樓梯|階段|계단
+Railing|欄杆|手すり|난간
+Slab|樓板|スラブ|슬래브
+Roof|屋頂|屋根|지붕
+Element|元件|エレメント|요소
+Furniture|家具|家具|가구
+Annotation|標註與圖面|注記と図面|주석과 도면
+Space|空間|スペース|공간
+Levels|建築與樓層|建物とレベル|건물과 레벨
+Profile|斷面輪廓|プロファイル|프로파일
+Generics|通用工具|汎用ツール|범용 도구
+Architectural objects|物件參數|オブジェクトの参照|객체 파라미터
+Architectural styles|樣式參數|スタイルの参照|스타일 파라미터
+Architectural inputs|選項清單|選択リスト|선택 목록
