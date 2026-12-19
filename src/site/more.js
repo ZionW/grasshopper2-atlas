@@ -111,7 +111,7 @@ TTG='https://github.com/ZionW/Grasshopper-Tooltip-Translate',
 TTS=['從下方按鈕到 GitHub 下載 macOS 用的 .yak 套件。','在 Finder 雙擊套件，交給 Rhino 9.2 或相容的新版安裝，裝好後重新開啟 Rhino。','在 Grasshopper 1 或 Grasshopper 2 的 Display → Translate 找到 Tooltip Translate，拖到畫布上就會啟用，不必接線。'],
 TTU=['把滑鼠停在電池或接點上，就會顯示本圖鑑的說明。','切換語言：GH1 在電池上按右鍵，GH2 打開電池的輸入面板，可選繁體中文、日本語或한국어。','GH2 可在 Tooltip Translate 的右鍵選單改成「右鍵查看」，只在按右鍵時顯示說明。','停在上方工具列的電池圖示上，也能先看到用途。','刪除畫布上最後一顆 Tooltip Translate 就會停用。檔案分享給別人時，對方也要安裝這個外掛。'],
 TTN='目前只支援 macOS 的 Rhino 9。收錄 GH1 754 顆、GH2 1,425 顆電池的說明，部分接點名稱保留英文。v0.14 在 GH2 原生提示窗的顯示還沒在 Rhino 實機驗證過。',
-ttp=()=>{$('#page').innerHTML=`<div class=tth>${TTI}<div><h2 lang=en>Grasshopper Tooltip Translate</h2><p class=lead>${U('讓 Grasshopper 1 與 Grasshopper 2 的電池提示改用本圖鑑的中文、日文或韓文說明。')}</p></div></div>
+ttp=()=>{$('#page').innerHTML=`<div class=tth>${TTI}<div><h2 lang=en>Grasshopper Tooltip Translate</h2><p class=tts>${U('Rhino GH1 & GH2 電池註釋翻譯蒟蒻電池')}</p><p class=lead>${U('讓 Grasshopper 1 與 Grasshopper 2 的電池提示改用本圖鑑的中文、日文或韓文說明。')}</p></div></div>
 <p class=ttd><a class=ttb href="${TTG}/releases/latest" target=_blank rel=noopener>${U('下載最新版')}</a> <small>v0.14 · macOS · Rhino 9.2+</small>　<a href="${TTG}" target=_blank rel=noopener>${U('GitHub 專案頁')}</a></p>
 <img class=ttg src="${EI.tt_demo}" width=800 height=520 alt="${esc(U('示範：滑鼠停在電池上，提示框顯示中文說明'))}">
 <h3>${U('安裝')}</h3><ol class=how>${TTS.map(t=>`<li>${U(t)}</li>`).join('')}</ol>

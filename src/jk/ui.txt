@@ -1591,3 +1591,4 @@ Karamba3D 專區改依 3.1 實機整理，收錄 100 顆電池與四個實機範
 翻譯外掛|翻訳プラグイン|번역 플러그인
 補齊所有電池的小圖例：Grasshopper 2 新增 246 顆，Grasshopper 1 與外掛新增 135 顆。|すべてのコンポーネントに図例を追加：Grasshopper 2 で 246 個、Grasshopper 1 とプラグインで 135 個。|모든 컴포넌트의 예시 그림 보완: Grasshopper 2에 246개, Grasshopper 1과 플러그인에 135개 추가.
 讓 Grasshopper 1 與 Grasshopper 2 的電池提示改用本圖鑑的中文、日文或韓文說明。|Grasshopper 1 と Grasshopper 2 のコンポーネントのツールチップを、この図鑑の中国語、日本語、韓国語の説明に切り替えます。|Grasshopper 1과 Grasshopper 2의 컴포넌트 툴팁을 이 도감의 중국어, 일본어, 한국어 설명으로 바꿉니다.
+Rhino GH1 & GH2 電池註釋翻譯蒟蒻電池|Rhino GH1 & GH2 コンポーネント注釈翻訳こんにゃく|Rhino GH1 & GH2 컴포넌트 주석 번역 곤약
