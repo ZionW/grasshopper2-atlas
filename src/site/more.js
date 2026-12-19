@@ -106,17 +106,17 @@ $('#page').innerHTML=`<h2>${U('介面')}</h2><p class=lead>${U('Rhino 9 同時�
 <h3>${U('常用調整')}</h3><h4>Grasshopper 1</h4>${t(UIS1,[U('位置'),U('作用')])}<h4>Grasshopper 2</h4>${t(UIS2,[U('位置'),U('作用')])}
 <p class=nt>${U(UIN)} <a href="https://www.rhino3d.com/docs/grasshopper2/" target=_blank rel=noopener>${U('GH2 官方文件')}</a>　<a href="https://developer.rhino3d.com/guides/grasshopper2/getting-started/" target=_blank rel=noopener>${U('GH2 入門（開發者）')}</a></p>`;$('#page').onclick=e=>e.target.closest('.zm')?.classList.toggle('big')},
 // ---------- 翻譯外掛與更新日誌 ----------
-TTI='<svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Tooltip Translate"><path fill="#264971" d="M10 3H30V19H26V24L20 19H10Z"/><path fill="#0F8075" stroke="#F5FBFA" stroke-width="1.2" d="M2 9H23V25H12L6 30V25H2Z"/><path fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 15H18L15 12M18 20H6L9 23"/></svg>',
+TTI='<svg width="64" height="64" role="img" aria-label="翻譯蒟蒻 Tooltip Translate" viewBox="0 0 32 32"><path fill="#857D90" stroke="#4A4352" stroke-width="1.5" d="M9 4H23C26.31 4 29 6.69 29 10V23C29 26.31 26.31 29 23 29H9C5.69 29 3 26.31 3 23V10C3 6.69 5.69 4 9 4Z"/><path fill="#A39BAD" d="M9 4.75H23C25.9 4.75 28.25 7.1 28.25 10V19.75C28.25 22.65 25.9 25 23 25H9C6.1 25 3.75 22.65 3.75 19.75V10C3.75 7.1 6.1 4.75 9 4.75Z"/><g fill="#4A4352"><circle cx="20" cy="8.5" r=".9"/><circle cx="7" cy="12.5" r=".9"/><circle cx="25" cy="13" r=".9"/><circle cx="8" cy="21.5" r=".9"/><circle cx="24" cy="21.5" r=".9"/></g><circle fill="#2B2530" cx="11.5" cy="15.5" r="1.8"/><circle fill="#2B2530" cx="20.5" cy="15.5" r="1.8"/><ellipse fill="#F09AA8" cx="9" cy="19" rx="1.8" ry="1.1"/><ellipse fill="#F09AA8" cx="23" cy="19" rx="1.8" ry="1.1"/><path fill="none" stroke="#2B2530" stroke-width="1.5" stroke-linecap="round" d="M13.5 19Q16 21.5 18.5 19"/></svg>',
 TTG='https://github.com/ZionW/Grasshopper-Tooltip-Translate',
 TTS=['從下方按鈕到 GitHub 下載 macOS 用的 .yak 套件。','在 Finder 雙擊套件，交給 Rhino 9.2 或相容的新版安裝，裝好後重新開啟 Rhino。','在 Grasshopper 1 或 Grasshopper 2 的 Display → Translate 找到 Tooltip Translate，拖到畫布上就會啟用，不必接線。'],
 TTU=['把滑鼠停在電池或接點上，就會顯示本圖鑑的說明。','切換語言：GH1 在電池上按右鍵，GH2 打開電池的輸入面板，可選繁體中文、日本語或한국어。','GH2 可在 Tooltip Translate 的右鍵選單改成「右鍵查看」，只在按右鍵時顯示說明。','停在上方工具列的電池圖示上，也能先看到用途。','刪除畫布上最後一顆 Tooltip Translate 就會停用。檔案分享給別人時，對方也要安裝這個外掛。'],
-TTN='目前只支援 macOS 的 Rhino 9。收錄 GH1 754 顆、GH2 1,425 顆電池的說明，部分接點名稱保留英文。v0.14 在 GH2 原生提示窗的顯示還沒在 Rhino 實機驗證過。',
+TTN='目前只支援 macOS 的 Rhino 9。收錄 GH1 754 顆、GH2 1,425 顆電池的說明，部分接點名稱保留英文。v0.15 在 GH2 原生提示窗的顯示還沒在 Rhino 實機驗證過。',
 ttp=()=>{$('#page').innerHTML=`<div class=tth>${TTI}<div><h2 lang=en>Grasshopper Tooltip Translate</h2><p class=tts>${U('Rhino GH1 & GH2 電池註釋翻譯蒟蒻電池')}</p><p class=lead>${U('讓 Grasshopper 1 與 Grasshopper 2 的電池提示改用本圖鑑的中文、日文或韓文說明。')}</p></div></div>
-<p class=ttd><a class=ttb href="${TTG}/releases/latest" target=_blank rel=noopener>${U('下載最新版')}</a> <small>v0.14 · macOS · Rhino 9.2+</small>　<a href="${TTG}" target=_blank rel=noopener>${U('GitHub 專案頁')}</a></p>
+<p class=ttd><a class=ttb href="${TTG}/releases/latest" target=_blank rel=noopener>${U('下載最新版')}</a> <small>v0.15 · macOS · Rhino 9.2+</small>　<a href="${TTG}" target=_blank rel=noopener>${U('GitHub 專案頁')}</a></p>
 <img class=ttg src="${EI.tt_demo}" width=800 height=520 alt="${esc(U('示範：滑鼠停在電池上，提示框顯示中文說明'))}">
 <h3>${U('安裝')}</h3><ol class=how>${TTS.map(t=>`<li>${U(t)}</li>`).join('')}</ol>
 <h3>${U('使用方式')}</h3><ul>${TTU.map(t=>`<li>${U(t)}</li>`).join('')}</ul><p class=nt>${U(TTN)}</p>`},
-LOG=[['2026-12-19',['新增 Grasshopper Tooltip Translate 翻譯外掛專區，可下載外掛。','新增更新日誌頁，頁首顯示更新日期。']],
+LOG=[['2026-12-19',['新增 Grasshopper Tooltip Translate 翻譯外掛專區，可下載外掛。','翻譯外掛更新到 v0.15，換上新的蒟蒻圖示。','新增更新日誌頁，頁首顯示更新日期。']],
 ['2026-12-17',['介面專區加入 Grasshopper 1 與 Grasshopper 2 的實機截圖，圖上有編號與說明。','補齊所有電池的小圖例：Grasshopper 2 新增 246 顆，Grasshopper 1 與外掛新增 135 顆。','直接用網址開啟專區時，也會顯示左側導覽。']],
 ['2026-12-16',['新增 VisualARQ 3 專區，304 顆電池都有圖例。','新增介面專區。','Karamba3D 專區改依 3.1 實機整理，收錄 100 顆電池與四個實機範例。','網頁左側加入分類導覽。','加入可切換的圖鑑機風格。','加入回到最上層按鈕，頁尾加上作者、email 與 Instagram。','各專區的 PDF 可以分開下載。']],
 ['2026-12-15',['網站公開：Grasshopper 2 全部 1,425 顆電池的中文、日文、韓文說明與小圖例。','新增新舊對照、經典範例與 PDF 全文下載。','新增 Kangaroo 2、Grasshopper 1、Karamba3D、常用外掛與 Rhino 9 專區。','標示本站內容由 AI 生成，可能會有錯誤。']]],
