@@ -105,6 +105,22 @@ $('#page').innerHTML=`<h2>${U('介面')}</h2><p class=lead>${U('Rhino 9 同時�
 <h3>${U('Grasshopper 2 常用快捷鍵')}</h3>${t(UKY,[U('按鍵'),U('作用')])}<p class=nt>${U(UKN)}</p>
 <h3>${U('常用調整')}</h3><h4>Grasshopper 1</h4>${t(UIS1,[U('位置'),U('作用')])}<h4>Grasshopper 2</h4>${t(UIS2,[U('位置'),U('作用')])}
 <p class=nt>${U(UIN)} <a href="https://www.rhino3d.com/docs/grasshopper2/" target=_blank rel=noopener>${U('GH2 官方文件')}</a>　<a href="https://developer.rhino3d.com/guides/grasshopper2/getting-started/" target=_blank rel=noopener>${U('GH2 入門（開發者）')}</a></p>`;$('#page').onclick=e=>e.target.closest('.zm')?.classList.toggle('big')},
+// ---------- 翻譯外掛與更新日誌 ----------
+TTI='<svg width="64" height="64" viewBox="0 0 32 32" role="img" aria-label="Tooltip Translate"><path fill="#264971" d="M10 3H30V19H26V24L20 19H10Z"/><path fill="#0F8075" stroke="#F5FBFA" stroke-width="1.2" d="M2 9H23V25H12L6 30V25H2Z"/><path fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 15H18L15 12M18 20H6L9 23"/></svg>',
+TTG='https://github.com/ZionW/Grasshopper-Tooltip-Translate',
+TTS=['從下方按鈕到 GitHub 下載 macOS 用的 .yak 套件。','在 Finder 雙擊套件，交給 Rhino 9.2 或相容的新版安裝，裝好後重新開啟 Rhino。','在 Grasshopper 1 或 Grasshopper 2 的 Display → Translate 找到 Tooltip Translate，拖到畫布上就會啟用，不必接線。'],
+TTU=['把滑鼠停在電池或接點上，就會顯示本圖鑑的說明。','切換語言：GH1 在電池上按右鍵，GH2 打開電池的輸入面板，可選繁體中文、日本語或한국어。','GH2 可在 Tooltip Translate 的右鍵選單改成「右鍵查看」，只在按右鍵時顯示說明。','停在上方工具列的電池圖示上，也能先看到用途。','刪除畫布上最後一顆 Tooltip Translate 就會停用。檔案分享給別人時，對方也要安裝這個外掛。'],
+TTN='目前只支援 macOS 的 Rhino 9。收錄 GH1 754 顆、GH2 1,425 顆電池的說明，部分接點名稱保留英文。v0.14 在 GH2 原生提示窗的顯示還沒在 Rhino 實機驗證過。',
+ttp=()=>{$('#page').innerHTML=`<div class=tth>${TTI}<div><h2 lang=en>Grasshopper Tooltip Translate</h2><p class=lead>${U('讓 Grasshopper 1 與 Grasshopper 2 的電池提示改用本圖鑑的中文、日文或韓文說明。')}</p></div></div>
+<p class=ttd><a class=ttb href="${TTG}/releases/latest" target=_blank rel=noopener>${U('下載最新版')}</a> <small>v0.14 · macOS · Rhino 9.2+</small>　<a href="${TTG}" target=_blank rel=noopener>${U('GitHub 專案頁')}</a></p>
+<img class=ttg src="${EI.tt_demo}" width=800 height=520 alt="${esc(U('示範：滑鼠停在電池上，提示框顯示中文說明'))}">
+<h3>${U('安裝')}</h3><ol class=how>${TTS.map(t=>`<li>${U(t)}</li>`).join('')}</ol>
+<h3>${U('使用方式')}</h3><ul>${TTU.map(t=>`<li>${U(t)}</li>`).join('')}</ul><p class=nt>${U(TTN)}</p>`},
+LOG=[['2026-12-19',['新增 Grasshopper Tooltip Translate 翻譯外掛專區，可下載外掛。','新增更新日誌頁，頁首顯示更新日期。']],
+['2026-12-17',['介面專區加入 Grasshopper 1 與 Grasshopper 2 的實機截圖，圖上有編號與說明。','補齊所有電池的小圖例：Grasshopper 2 新增 246 顆，Grasshopper 1 與外掛新增 135 顆。','直接用網址開啟專區時，也會顯示左側導覽。']],
+['2026-12-16',['新增 VisualARQ 3 專區，304 顆電池都有圖例。','新增介面專區。','Karamba3D 專區改依 3.1 實機整理，收錄 100 顆電池與四個實機範例。','網頁左側加入分類導覽。','加入可切換的圖鑑機風格。','加入回到最上層按鈕，頁尾加上作者、email 與 Instagram。','各專區的 PDF 可以分開下載。']],
+['2026-12-15',['網站公開：Grasshopper 2 全部 1,425 顆電池的中文、日文、韓文說明與小圖例。','新增新舊對照、經典範例與 PDF 全文下載。','新增 Kangaroo 2、Grasshopper 1、Karamba3D、常用外掛與 Rhino 9 專區。','標示本站內容由 AI 生成，可能會有錯誤。']]],
+logp=()=>{$('#page').innerHTML=`<h2>${U('更新日誌')}</h2><p class=lead>${U('網站每次更新的內容，新的在上面。')}</p>${LOG.map(([d,A])=>`<h3><time datetime=${d}>${d}</time></h3><ul>${A.map(t=>`<li>${U(t)}</li>`).join('')}</ul>`).join('')}<p class=nt><a href="https://github.com/ZionW/grasshopper2-atlas/commits/main" target=_blank rel=noopener>${U('在 GitHub 查看所有修改')}</a></p>`},
 // ---------- 常用外掛與 Rhino 9 ----------
 plp=()=>{$('#page').innerHTML=`<h2>${U('常用外掛')}</h2><p class=lead>${U('Grasshopper 1 的擴充功能多半來自外掛。先從你缺的功能找起，不必一次全裝。')}</p><div class=pk>${PBK.map(k=>`<a href="#${k}"><b>${BN[k]}</b><small>${U('{} 顆電池',BK[k].D.length)}　Mac：${U(PIN[k].m[0])}</small><span>${U(PIN[k].s)}</span></a>`).join('')}</div><h3>${U('安裝前先看')}</h3><ol class=how>${PLH.map(t=>`<li>${U(t)}</li>`).join('')}</ol><p class=nt>${U(PLN)} <a href="#k2">Kangaroo 2</a>　<a href="#ka">Karamba3D</a></p><table class="ot2 pt"><thead><tr><th>${U('外掛')}</th><th>${U('主要功用')}</th><th>${U('平台與下載次數')}</th></tr></thead><tbody>${PL.map(r=>`<tr><th scope=row><a href="${r[5]}" target=_blank rel=noopener lang=en>${esc(r[1])}</a><small lang=en>${esc(r[2])}</small></th><td><b>${U(r[0])}</b><small>${esc(r[6][LG])}</small></td><td>${r[4]?`${r[4]}<small>${r[3].toLocaleString()}</small>`:'—'}</td></tr>`).join('')}</tbody></table>`},
 PLH=['點外掛名稱會開啟 Rhino 的 Package Manager，電腦需先裝好 Rhino。Ladybug Tools 與 Wallacei 會連到官方網站。','在 Rhino 指令列輸入 PackageManager，搜尋名稱後安裝，再重新開啟 Rhino。','別人的檔案打開後出現缺少電池的提示時，先查出是哪個外掛，再安裝相同或較新的版本。','套件標示支援某個版本，不代表在 Rhino 9 一定能用。重要專案請先用副本測試。','多數 GH1 外掛沒有 GH2 版本。貼進 GH2 後能不能算，要逐一測試。'],

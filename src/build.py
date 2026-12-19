@@ -76,7 +76,7 @@ import base64,shutil
 web='--web' in sys.argv;im,wh=json.load(open(S+'/caps.json'));assert len(wh)==len(D) and (web or im)
 E=sorted(os.listdir(S+'/site/img'));
 if web: shutil.copytree(S+'/site/img',O+'/img',dirs_exist_ok=True)
-data+='const WH='+j(wh)+',EI='+j({f[:-5]:'img/'+f if web else 'data:image/webp;base64,'+base64.b64encode(open(S+'/site/img/'+f,'rb').read()).decode() for f in E})+(';\n' if web else ',IMG='+j(im)+';\n')
+data+='const WH='+j(wh)+',EI='+j({f.rsplit('.',1)[0]:'img/'+f if web else 'data:image/'+f.rsplit('.',1)[1]+';base64,'+base64.b64encode(open(S+'/site/img/'+f,'rb').read()).decode() for f in E})+(';\n' if web else ',IMG='+j(im)+';\n')
 # 外掛電池的實機外觀圖（cimg/ka_000.webp…）：網頁版才放，單檔版不放
 def wdim(f):
   b=open(f,'rb').read(30);t=b[12:16]
