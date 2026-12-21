@@ -5,7 +5,9 @@ GA=[['畫布上的電池','左邊是輸入，右邊是輸出。灰色是正常�
 GK=[['雙擊空白處','搜尋電池。輸入 10 會得到滑桿，輸入 "文字 會得到面板。'],['Shift＋拖線','加接一條線，不取代原本的線。'],['Ctrl＋拖線','拔掉一條線。'],['⌘G','把選取的電池框成群組。'],['⌘E','停用或啟用選取的電池。'],['⌘`','開關選取電池的預覽。'],['⌘B','把結果烘焙到 Rhino，變成可編輯的物件。'],['⌘R','全部重新計算。'],['⌘F','在定義裡找電池。'],['⇧⌘W','對齊選取的電池。']],
 GS=['Number Slider','Panel','Point','Curve','Construct Point','Series','Range','List Item','Dispatch','Graft Tree','Flatten Tree','Expression','Remap Numbers','Divide Curve','Evaluate Curve','Move','Extrude','Loft','Area','Custom Preview'],
 gl1=n=>blk('g1',n),
-// 清單配對示範
+// 清單配對示範（Grasshopper 1 與資料結構共用）
+gpui=()=>`<div class=xs><form id=xf>${ctl('清單 A 數量',[4,1,8,1],[])}${ctl('清單 B 數量',[6,1,8,1],[])}${ctl('配對方式',['最長清單（預設）','最短清單','交叉配對'],[])}<p id=gpn class=nt aria-live=polite></p></form><div class="xv gx" id=gpv></div></div>`,
+gpgo=()=>{const f=$('#xf'),V=[4,6,0],G=()=>{const[s,n]=gpair(...V);$('#gpv').innerHTML=s;$('#gpn').textContent=U('得到 {} 組結果。',n)};f.onsubmit=e=>e.preventDefault();f.oninput=e=>{V[[...f.querySelectorAll('[data-k]')].indexOf(e.target)]=+e.target.value;const o=e.target.parentNode.querySelector('output');if(o)o.textContent=e.target.value;G()};G()},
 gpair=(a,b,m)=>{const A=N(a,i=>[90,20+i*30]),B=N(b,i=>[430,20+i*30]),P=m===2?A.flatMap((_,i)=>B.map((_,j)=>[i,j])):N(m?min(a,b):max(a,b),i=>[min(i,a-1),min(i,b-1)]),h=max(a,b)*30+10,d=(L,x,t)=>L.map((p,i)=>`<circle cx=${p[0]} cy=${p[1]} r=9 /><text x=${x} y=${p[1]+5} text-anchor=${x<200?'end':'start'}>${t}${i}</text>`).join('');return[`<svg class=gp viewBox="0 0 520 ${h}" role=img aria-label="${U('清單配對')}">${P.map(([i,j])=>`<path d="M${A[i]}L${B[j]}"/>`).join('')}${d(A,70,'A')}${d(B,450,'B')}</svg>`,P.length]},
 r9i=(g,x='')=>R9.filter(r=>g?r[0]===g:r[0]!=='Grasshopper 1').map(r=>[r,r[3][LG]]),
 r9l=R=>`<div class=kl>${R.map(([r,t])=>`<article class=n0><div><b lang=en>${esc(r[1])}</b><p>${esc(t)}</p>${r[2]?`<p class="kio bk">${U('指令')}　<span lang=en>${r[2].split(' ').join(', ')}</span></p>`:''}</div></article>`).join('')}</div>`,
@@ -13,12 +15,12 @@ PLN='下載次數取自 Rhino 套件伺服器，查詢日期 2026 年 12 月 15 
 G1N='共 {} 顆內建電池。Kangaroo 2 另有專區；檔案匯入匯出、Rhino 模型、算圖與標註類電池沒有列出。說明以本站自撰為主，能對應到 GH2 的電池多半沿用該電池的說明。',
 g1p=()=>{$('#page').innerHTML=`<h2>Grasshopper 1</h2><p class=lead>${U('Grasshopper 1 是目前教學、範例與外掛最多的版本。在 Rhino 指令列輸入 Grasshopper 就能開啟，Rhino 9 也繼續提供。')}</p>
 <h3>${U('先懂這四件事')}</h3><ol class=kh>${GA.map(([a,b])=>`<li><b>${U(a)}</b><p>${U(b)}</p></li>`).join('')}</ol>
-<h3>${U('試試清單配對')}</h3><div class=xs><form id=xf>${ctl('清單 A 數量',[4,1,8,1],[])}${ctl('清單 B 數量',[6,1,8,1],[])}${ctl('配對方式',['最長清單（預設）','最短清單','交叉配對'],[])}<p id=gpn class=nt aria-live=polite></p></form><div class="xv gx" id=gpv></div></div>
+<h3>${U('試試清單配對')}</h3>${gpui()}
 <h3>${U('先學這 20 顆')}</h3><div class=gs>${GS.map(gl1).join('')}</div>
 <h3>${U('常用操作')}</h3><table class="ot2 hk"><tbody>${GK.map(([a,b])=>`<tr><th scope=row>${/[一-龥]/.test(a)?U(a):a}</th><td>${U(b)}</td></tr>`).join("")}</tbody></table><p class=nt>${U('快捷鍵取自 Rhino 9 Mac 版的選單。Windows 版通常把 ⌘ 換成 Ctrl，少數按鍵不同，以選單顯示為準。')}</p>
 <h3>${U('Rhino 9 帶來的新電池')}</h3>${r9l(r9i('Grasshopper 1'))}
 <h3>${U('全部內建電池')}</h3><p class=nt>${U(G1N,GH1.length)} <a href="#gh1">${U('新舊對照')}</a>　<a href="#k2">Kangaroo 2</a>　<a href="#pl">${U('常用外掛')}</a></p>${ball('g1')}`;
-const f=$('#xf'),V=[4,6,0],G=()=>{const[s,n]=gpair(...V);$('#gpv').innerHTML=s;$('#gpn').textContent=U('得到 {} 組結果。',n)};f.onsubmit=e=>e.preventDefault();f.oninput=e=>{V[[...f.querySelectorAll('[data-k]')].indexOf(e.target)]=+e.target.value;const o=e.target.parentNode.querySelector('output');if(o)o.textContent=e.target.value;G()};G()},
+gpgo()},
 // ---------- Karamba：2D 剛架有限元素，單位 kN、m ----------
 KF=['簡支梁','懸臂梁','平行弦桁架','門形框架','拱'],KAC=[['結構形式',KF],['跨距 (m)',[12,4,30,1]],['高度 (m)',[2,.5,8,.1]],['均布載重 (kN/m)',[10,0,50,1]],['方管邊長 (cm)',[20,6,50,1]],['管壁厚 (mm)',[8,3,25,1]],['計入自重',true]],
 kaf=([f,L,H,q,b,t,g])=>{const P=[],E=[],fx=[],ld=[],n=12,a=(x,y)=>P.push([x,y])-1;b/=100;t/=1000;
@@ -116,7 +118,8 @@ ttp=()=>{$('#page').innerHTML=`<div class=tth>${TTI}<div><h2 lang=en>Grasshopper
 <img class=ttg src="${EI.tt_demo}" width=800 height=520 alt="${esc(U('示範：滑鼠停在電池上，提示框顯示中文說明'))}">
 <h3>${U('安裝')}</h3><ol class=how>${TTS.map(t=>`<li>${U(t)}</li>`).join('')}</ol>
 <h3>${U('使用方式')}</h3><ul>${TTU.map(t=>`<li>${U(t)}</li>`).join('')}</ul><p class=nt>${U(TTN)}</p>`},
-LOG=[['2026-12-19',['新增 Grasshopper Tooltip Translate 翻譯外掛專區，可下載外掛。','翻譯外掛更新到 v0.15，換上新的蒟蒻圖示。','新增更新日誌頁，頁首顯示更新日期。']],
+LOG=[['2026-12-21',['新增資料結構專區：單項、清單與資料樹的說明，可操作的示範，以及三個實機範例。','選單的介面移到電池圖鑑旁邊。','Rhino 9 專區加入 11 個指令的操作步驟、四組實機圖片、新功能條目與 SubD 指令改名對照。']],
+['2026-12-19',['新增 Grasshopper Tooltip Translate 翻譯外掛專區，可下載外掛。','翻譯外掛更新到 v0.15，換上新的蒟蒻圖示。','新增更新日誌頁，頁首顯示更新日期。']],
 ['2026-12-17',['介面專區加入 Grasshopper 1 與 Grasshopper 2 的實機截圖，圖上有編號與說明。','補齊所有電池的小圖例：Grasshopper 2 新增 246 顆，Grasshopper 1 與外掛新增 135 顆。','直接用網址開啟專區時，也會顯示左側導覽。']],
 ['2026-12-16',['新增 VisualARQ 3 專區，304 顆電池都有圖例。','新增介面專區。','Karamba3D 專區改依 3.1 實機整理，收錄 100 顆電池與四個實機範例。','網頁左側加入分類導覽。','加入可切換的圖鑑機風格。','加入回到最上層按鈕，頁尾加上作者、email 與 Instagram。','各專區的 PDF 可以分開下載。']],
 ['2026-12-15',['網站公開：Grasshopper 2 全部 1,425 顆電池的中文、日文、韓文說明與小圖例。','新增新舊對照、經典範例與 PDF 全文下載。','新增 Kangaroo 2、Grasshopper 1、Karamba3D、常用外掛與 Rhino 9 專區。','標示本站內容由 AI 生成，可能會有錯誤。']]],
@@ -124,5 +127,57 @@ logp=()=>{$('#page').innerHTML=`<h2>${U('更新日誌')}</h2><p class=lead>${U('
 // ---------- 常用外掛與 Rhino 9 ----------
 plp=()=>{$('#page').innerHTML=`<h2>${U('常用外掛')}</h2><p class=lead>${U('Grasshopper 1 的擴充功能多半來自外掛。先從你缺的功能找起，不必一次全裝。')}</p><div class=pk>${PBK.map(k=>`<a href="#${k}"><b>${BN[k]}</b><small>${U('{} 顆電池',BK[k].D.length)}　Mac：${U(PIN[k].m[0])}</small><span>${U(PIN[k].s)}</span></a>`).join('')}</div><h3>${U('安裝前先看')}</h3><ol class=how>${PLH.map(t=>`<li>${U(t)}</li>`).join('')}</ol><p class=nt>${U(PLN)} <a href="#k2">Kangaroo 2</a>　<a href="#ka">Karamba3D</a></p><table class="ot2 pt"><thead><tr><th>${U('外掛')}</th><th>${U('主要功用')}</th><th>${U('平台與下載次數')}</th></tr></thead><tbody>${PL.map(r=>`<tr><th scope=row><a href="${r[5]}" target=_blank rel=noopener lang=en>${esc(r[1])}</a><small lang=en>${esc(r[2])}</small></th><td><b>${U(r[0])}</b><small>${esc(r[6][LG])}</small></td><td>${r[4]?`${r[4]}<small>${r[3].toLocaleString()}</small>`:'—'}</td></tr>`).join('')}</tbody></table>`},
 PLH=['點外掛名稱會開啟 Rhino 的 Package Manager，電腦需先裝好 Rhino。Ladybug Tools 與 Wallacei 會連到官方網站。','在 Rhino 指令列輸入 PackageManager，搜尋名稱後安裝，再重新開啟 Rhino。','別人的檔案打開後出現缺少電池的提示時，先查出是哪個外掛，再安裝相同或較新的版本。','套件標示支援某個版本，不代表在 Rhino 9 一定能用。重要專案請先用副本測試。','多數 GH1 外掛沒有 GH2 版本。貼進 GH2 後能不能算，要逐一測試。'],
-R9R=[['Windows','需要 Windows 11。Windows 10 已不支援。'],['Mac','需要 Apple 晶片與 macOS 26 以上。Intel Mac 已不支援。'],['檔案','Rhino 9 的檔案舊版打不開。交給別人之前，用另存新檔選擇較舊的版本。'],['外掛','先確認常用外掛支援 Rhino 9，再決定是否升級。新舊版可以同時安裝。']],
-r9p=()=>{$('#page').innerHTML=`<h2>Rhino 9</h2><p class=lead>${U('Rhino 9 的重點是更好的曲面補面與圓角、相同的 Windows 與 Mac 介面，以及內建的 Grasshopper 2。這裡整理和建模、製圖與 Grasshopper 最相關的變化。')}</p><h3>${U('升級前先看')}</h3><table class="ot2 hk"><tbody>${R9R.map(([a,b])=>`<tr><th scope=row>${U(a)}</th><td>${U(b)}</td></tr>`).join('')}</tbody></table><p class=nt><a href="https://www.rhino3d.com/9/system-requirements/" target=_blank rel=noopener>${U('官方系統需求')}</a></p><h3>${U('新功能')}</h3><p class=nt>${U('依官方功能頁整理，指令已在 Rhino 9 的 Mac 版確認存在，沒有逐一測試效果。')} <a href="https://www.rhino3d.com/features/" target=_blank rel=noopener>${U('官方功能頁')}</a></p>${[...new Set(R9.map(r=>r[0]))].map(g=>`<h4>${U(g)}</h4>${r9l(r9i(g))}`).join('')}<p class=xl><a href="#list-">${U('Grasshopper 2 電池圖鑑')}</a>　<a href="#g1">Grasshopper 1</a>　<a href="#ex">${U('經典範例')}</a></p>`};
+R9R=[['版本','目前是 9.2（Service Release 2，2026 年 12 月 8 日）。'],['Windows','需要 Windows 11。Windows 10 已不支援。'],['Mac','需要 Apple 晶片與 macOS 26 以上。Intel Mac 已不支援。'],['檔案','Rhino 9 的檔案舊版打不開。交給別人之前，用另存新檔選擇較舊的版本。'],['外掛','先確認常用外掛支援 Rhino 9，再決定是否升級。新舊版可以同時安裝。'],['設定','用 OptionsMigrate 可以搬移舊版的別名、快捷鍵、工具列與相容外掛。Rhino 7 的自訂工具列有已知問題。'],['試用','可以免費試用 90 天。期滿後不能存檔，也不能載入外掛。'],['升級','任何舊版的升級價都相同，2027 年 3 月 1 日前打 67 折。授權不會到期，也沒有維護費。']],
+R9S=[['Patch','補面',[],0,['選取洞口周圍的邊緣，也可以加選曲線、點或網格，按 Enter。','點邊界上的標籤，切換 G0、G1、G2 連續性。按住 Shift 點一下，會套用到全部邊界。','五邊以上的洞，把 Domain 改成 MultiBlend，會產生多片未修剪曲面。']],
+['FilletEdge','後退圓角',[['r9_sb0','退縮 = 否。三條圓角直接相交，共 18 個面。'],['r9_sb1','退縮 = 是。角落多出過渡面，共 38 個面。']],1,['輸入 NextRadius 設定半徑，選取要做圓角的邊，按 Enter。','在下一步的選項把 SetBack 改成 Yes。這個選項要選完邊才會出現。','打開 Preview 檢查，再按 Enter 完成。先做大半徑，再做小半徑。']],
+['InflateCrv','膨脹曲線',[['r9_inf','星形曲線，高度 7。顯示模式是新的 Concept。']],1,['選取封閉的平面曲線，按 Enter。曲線裡面的曲線會變成洞。','輸入高度，看預覽。Resolution 調高，表面會更平滑。','要輸出 SubD，先把 QuadRemesh 打開，再改 Output。底部是開口的，不是實體。']],
+['ScaleEach','各自縮放',[['r9_ser','隨機，0.3 到 1.2 倍。'],['r9_seg','漸變，0.2 到 1.2 倍。']],1,['選取多個物件，按 Enter。','點選 Factor，選擇等比例、選取順序、隨機、漸變或引力點。','依序輸入最小與最大倍率。漸變還要再點起點和終點。']],
+['ArrayCrv','沿曲線陣列',[['r9_arr','使用物件大小當間距，數量由曲線長度決定。']],1,['選取物件，按 Enter，再選路徑曲線。','在對話框調整數量、間距與方向。數量填 0 會自動計算。','完成後雙擊陣列中的物件，可以回來修改。']],
+['MatchSubD','銜接 SubD',[],0,['選取 SubD 的一串邊緣，按 Enter。','選取目標邊界，可以是 SubD、網格或曲面。','打開 MatchTangents 讓接縫平順，再用 Bulge 調整鼓起程度。']],
+['SoftTransform','柔性變形',[],0,['執行指令，開啟 Soft Transform 面板。','選取控制點，或網格與 SubD 的頂點、邊、面。','設定 Radius 與 Shape，再用 Gumball 拖曳。關閉面板就會停用。']],
+['Rebuild','重建曲線',[],0,['選取曲線後執行指令。','選擇依公差重建，輸入可接受的偏差，控制點數會自動決定。','曲線有轉角時，用 Kink splitting 在轉角處分段。']],
+['ReduceMesh','減面',[],1,['選取網格，輸入目標面數或百分比。','要保留四邊面，打開 Keep quads。地形或規則網格，打開 Keep grid。','需要維持的角落或開口邊，先鎖定網格點再減面。']],
+['GlobalEdgeContinuity','檢查連續性',[],0,['選取多片曲面或多重曲面。','先檢查 G0，再看 G1，最後看 G2。前一級沒過，後一級就沒有意義。','點結果表裡的編號，視圖會標出那條邊與偏差值。']],
+['Markup','批註',[],0,['切到要批註的視圖或配置圖，執行指令。','用畫面上的工具手繪、畫雲形、標尺寸或加文字。模型不會被改動。','按 Save 存進 3dm 檔。面板可以把批註匯出成圖片或 PDF。']]],
+R9N=[['AutomaticSubDFromMesh','SubDFromMesh'],['MakeSubDFriendly','ToSubDCrv'],['SelSubDFriendlyCrv','SelSubDCrv'],['SubDCrease','CreaseSubDEdge'],['SubDDisplayToggle','ToggleSubDDisplay'],['SubDFaceEdgeVertexToggle','ToggleSubDFaceEdgeVertex'],['SubDLoft','LoftSubD'],['SubDSpinEdge','SpinSubDEdge'],['SubDSweep1','Sweep1SubD'],['SubDSweep2','Sweep2SubD'],['SubDUnfriend','ToNurbsCrv']],
+fgs=A=>`<div class="fgs${A.length<2?' f1':''}">${A.map(([k,t])=>`<figure><img src="${EI[k]}" alt="${esc(U(t))}" width=840 height=${k[0]==='r'?560:588} loading=lazy><figcaption>${esc(U(t))}</figcaption></figure>`).join('')}</div>`,
+r9p=()=>{$('#page').innerHTML=`<h2>Rhino 9</h2><p class=lead>${U('Rhino 9 的重點是更好的曲面補面與圓角、相同的 Windows 與 Mac 介面，以及內建的 Grasshopper 2。這裡整理和建模、製圖與 Grasshopper 最相關的變化。')}</p><h3>${U('升級前先看')}</h3><table class="ot2 hk"><tbody>${R9R.map(([a,b])=>`<tr><th scope=row>${U(a)}</th><td>${U(b)}</td></tr>`).join('')}</tbody></table><p class=nt><a href="https://www.rhino3d.com/9/system-requirements/" target=_blank rel=noopener>${U('官方系統需求')}</a></p><h3>${U('指令怎麼用')}</h3><p class=nt>${U('步驟依官方說明整理。標示「實機測試」的指令，在 Mac 版 Rhino 9.2 執行過，附圖是執行結果。')}</p>${R9S.map(([c,t,F,ok,L])=>`<h4>${U(t)} <small lang=en>${c}</small>${ok?` <small>${U('實機測試')}</small>`:''}</h4><ol class=how>${L.map(x=>`<li>${U(x)}</li>`).join('')}</ol>${F.length?fgs(F):''}`).join('')}<p class=nt><a href="https://docs.mcneel.com/rhino/9/help/en-us/commandlist/newinrhino9.htm" target=_blank rel=noopener>${U('官方新指令清單（英文）')}</a></p><h3>${U('新功能')}</h3><p class=nt>${U('依官方功能頁與新指令清單整理，沒有逐一測試效果。')} <a href="https://www.rhino3d.com/features/" target=_blank rel=noopener>${U('官方功能頁')}</a></p>${[...new Set(R9.map(r=>r[0]))].map(g=>`<h4>${U(g)}</h4>${r9l(r9i(g))}`).join('')}<h3>${U('SubD 指令改名')}</h3><p class=nt>${U('左邊是舊名稱，右邊是 Rhino 9 的新名稱。照舊教學操作時可以對照。')}</p><table class="ot2 hk rn"><tbody>${R9N.map(([a,b])=>`<tr><th scope=row><code>${a}</code></th><td><code>${b}</code></td></tr>`).join('')}</tbody></table><p class=xl><a href="#list-">${U('Grasshopper 2 電池圖鑑')}</a>　<a href="#g1">Grasshopper 1</a>　<a href="#ex">${U('經典範例')}</a></p>`};
+
+// ---------- 資料結構 ----------
+const DT3=[['單項','一筆資料，例如一個半徑。電池算一次。'],
+['清單','排好順序的多筆資料，編號從 0 開始。電池對每一筆各算一次。'],
+['資料樹','很多份清單放在一起，每一份叫一個分支，用路徑當地址。需要整份清單的電池，每個分支算一次。']],
+DTP=[['{0;2}','分支的路徑。每個數字是一層，用分號隔開。'],
+['[1]','分支裡的編號。從 0 開始數，所以這是第 2 筆。'],
+['N = 3','這個分支有 3 筆資料。']],
+DTO=[['原始','Square','Square 把同一排的點放進同一個分支，所以 PolyLine 畫出 4 條直線。'],
+['攤平','Flatten','全部倒進同一個分支。PolyLine 把 12 個點連成一條折線，換排的地方會斜著跳過去。'],
+['每項一支','Graft','每個點自成一個分支。一個點連不成線，PolyLine 會變紅。'],
+['簡化','Simplify','只拿掉路徑裡共同的層級，分組不變，畫出來的線也一樣。'],
+['翻轉','Flip Matrix','行與列對調。原本 4 組各 3 個點，變成 3 組各 4 個點，線改成橫向。']],
+DTX=[['格點連線','Square 的 P 接 PolyLine 的 V。想要直線就保留原始分組，想要橫線就先翻轉。',[['dt_raw','原始：4 個分支，4 條直線。'],['dt_flat','攤平：1 個分支，1 條折線。'],['dt_flip','翻轉：3 個分支，3 條橫線。']]],
+['兩排點配對','下排 5 個點接 Line 的 A，上排 3 個點接 B。要讓每個點都連到對面全部的點，在 A 上加 Graft。',[['dt_pair','直接接：5 條線，上排最後一點重複使用。'],['dt_cross','A 加 Graft：5 × 3 = 15 條線。']]],
+['干擾點圓柱','169 個格點量到干擾點的距離，用 Bounds 取範圍，再換算成圓柱大小。Square 的 P 要先攤平。',[['dt_f1','有攤平：169 個距離一起比，得到 1 個範圍。'],['dt_f0','沒有攤平：13 排各自比，得到 13 個範圍，圖案歪掉。電池不會變紅。']]]],
+DTF=[['只畫出一條亂折的線','所有點都在同一個分支。','拿掉攤平，或用 Partition List 重新分組。'],
+['電池變紅，訊息說點不夠','每個分支只有一筆，通常是多做了一次 Graft。','拿掉 Graft，或先攤平再接。'],
+['最後一個物件重複很多次','兩邊筆數不同，短的那邊重複最後一筆。','把筆數調成一樣，或用 Shortest List。'],
+['結果數量暴增，畫布變慢','一邊加了 Graft，每一筆都和另一邊全部配對。','確認真的需要全部配對，不需要就拿掉 Graft。'],
+['Merge 之後分支變多','兩邊的路徑層級不同，例如 {0;0;1} 和 {1}。Merge 只合併路徑相同的分支。','兩邊先簡化，再用 Param Viewer 比對路徑。'],
+['圖案不對，但沒有電池變紅','分組錯了仍然算得出來。Bounds、Sort List 這類電池會每個分支各算一次。','在這類電池前面查分支數，需要整體比較就先攤平。']],
+DTB=['Param Viewer', 'Flatten Tree', 'Graft Tree', 'Simplify Tree', 'Flip Matrix', 'Partition List', 'Tree Branch', 'Entwine', 'Merge', 'Clean Tree', 'Longest List', 'Shortest List', 'Cross Reference'],
+// 3 × 2 格的 Square：12 個點、4 個分支。路徑寫法與 Grasshopper 1 實機輸出相同
+dtree=k=>{const R=N(4,b=>[[0,0,b],[0,1,2].map(i=>b*3+i)]);return k===1?[[[0],N(12,i=>i)]]:k===2?R.flatMap(([p,L])=>L.map((v,i)=>[[...p,i],[v]])):k===3?R.map(([p,L])=>[p.slice(2),L]):k===4?N(3,i=>[[0,0,i],R.map(r=>r[1][i])]):R},
+dtp=()=>{const th=(...A)=>`<thead><tr>${A.map(x=>`<th>${U(x)}</th>`).join('')}</tr></thead>`,g2=n=>(GH1.find(r=>r[0]===n)?.[4]??[]).map(i=>gl(DATA[i][1])).join('')||'—';
+$('#page').innerHTML=`<h2>${U('資料結構')}</h2><p class=lead>${U('電池會算幾次、誰和誰配對，都由資料的分組決定。看懂單項、清單與資料樹，接線前就能先想出結果。')}</p>
+<h3>${U('資料的三種形式')}</h3><ol class=kh>${DT3.map(([a,b])=>`<li><b>${U(a)}</b><p>${U(b)}</p></li>`).join('')}</ol>${UF.filter(x=>x[1]==='接線的樣子').map(x=>ufg(x,1)).join('')}
+<h3>${U('怎麼讀路徑')}</h3><table class="ot2 hk"><tbody>${DTP.map(([a,b])=>`<tr><th scope=row><code>${a}</code></th><td>${U(b)}</td></tr>`).join('')}</tbody></table><p>${U('把輸出接到這兩顆電池，就能看到每個分支的路徑與筆數。')}</p><div class=gs>${['Panel','Param Viewer'].map(gl1).join('')}</div>
+<h3>${U('試試清單配對')}</h3><p>${U('兩份清單接到同一顆電池時，先決定誰和誰一組。')}</p>${gpui()}
+<h3>${U('試試資料樹')}</h3><p>${U('同樣的 12 個點，接到 PolyLine 之前先改分組。選一種操作，看分支和連線怎麼變。')}</p><div class=ops id=dto role=group aria-label="${esc(U('試試資料樹'))}">${DTO.map(([a,b],i)=>`<button type=button data-i=${i}>${U(a)}<small lang=en>${b}</small></button>`).join('')}</div><div class=tp><div class="xv gx" id=dtv></div><div><p id=dtt aria-live=polite></p><ol id=dtl></ol></div></div>
+<h3>${U('實機範例')}</h3><p class=nt>${U('圖片來自 Mac 版 Rhino 8.38 的 Grasshopper 1，檔案在 Rhino 9.2 也能正常計算。')}</p>${DTX.map(([a,b,F])=>`<h4>${U(a)}</h4><p>${U(b)}</p>${fgs(F)}`).join('')}
+<h3>${U('結果不對時')}</h3><table class="ot2 fx">${th('狀況','原因','做法')}<tbody>${DTF.map(([a,b,c])=>`<tr><th scope=row>${U(a)}</th><td>${U(b)}</td><td>${U(c)}</td></tr>`).join('')}</tbody></table>
+<h3>${U('整理資料的電池')}</h3><p>${U('攤平、每項一支與簡化，也可以在輸入或輸出上按右鍵直接設定，不必多放一顆電池。')}</p><table class=ot2><thead><tr><th>Grasshopper 1</th><th>${U('對應的 Grasshopper 2 電池')}</th></tr></thead><tbody>${DTB.map(n=>`<tr><th scope=row>${gl1(n)}</th><td>${g2(n)}</td></tr>`).join('')}</tbody></table>
+<p class=xl><a href="#ui">${U('介面')}</a>　<a href="#gh1">${U('新舊對照')}</a>　<a href="#ex">${U('經典範例')}</a></p>`;
+$('#page').onclick=e=>{const b=e.target.closest('#dto button');if(b)go(+b.dataset.i);else e.target.closest('.zm')?.classList.toggle('big')};
+const go=k=>{const T=dtree(k),P=i=>[50+(i/3|0)*140,310-(i%3)*130];document.querySelectorAll('#dto button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+$('#dtv').innerHTML=`<svg class=gp viewBox="0 0 520 360" role=img aria-label="${esc(U(DTO[k][2]))}">${T.map(([,L])=>L.length>1?`<path d="M${L.map(i=>P(i)).join('L')}"/>`:'').join('')}${N(12,i=>{const[x,y]=P(i);return`<circle cx=${x} cy=${y} r=12 /><text x=${x} y=${y+5}>${i}</text>`}).join('')}</svg>`;
+$('#dtt').textContent=U(DTO[k][2]);$('#dtl').innerHTML=T.map(([p,L])=>`<li><code>{${p.join(';')}}</code><span>${L.map(i=>`<i>${i}</i>`).join('')}</span></li>`).join('')};go(0);gpgo()};
