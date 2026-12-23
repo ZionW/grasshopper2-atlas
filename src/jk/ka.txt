@@ -31,7 +31,7 @@
 斷面|Disassemble Cross Section|0|讀出斷面的各項性質。|断面の性質を取り出す。|단면의 성질을 꺼낸다.|Disassemble Cross Section|
 斷面|Modify Cross Section|1|修改既有斷面。|既存の断面を変える。|기존 단면을 바꾼다.|Modify Cross Section|
 斷面|Eccentricity on Cross Section|0|讓斷面偏離構件軸線，偏移量用局部座標。|断面を部材軸からずらす。ずれ量は局所座標で指定する。|단면을 부재 축에서 벗어나게 한다. 이동량은 국부 좌표로 지정한다.|Eccentricity|
-斷面|Eccentricity on Beam|0|直接讓樑偏離軸線，可用局部或全域座標指定偏移量。|梁を軸からずらす。ずれ量は局所座標か全体座標で指定する。|보를 축에서 벗어나게 한다. 이동량은 국부 또는 전체 좌표로 지정한다.|Eccentricity|
+斷面|Eccentricity on Element|1|讓構件偏離節點連線，可用局部或全域座標指定偏移量。樑、桁架桿、板殼與薄膜都能用。|部材を節点の線からずらす。ずれ量は局所座標か全体座標で指定する。梁・トラス材・シェル・膜に使える。|부재를 절점 연결선에서 벗어나게 한다. 이동량은 국부 또는 전체 좌표로 지정한다. 보, 트러스 부재, 셸, 막에 쓸 수 있다.|Eccentricity|eoe
 接頭|Beam-Joints|1|在樑端加上鉸接或彈簧接頭。|梁端にピンまたはばねの接合を付ける。|보 끝에 핀이나 스프링 접합을 붙인다.|Beam-Joints|
 接頭|Beam-Joint-Agent|1|依幾何關係自動加上樑端接頭。|幾何関係に応じて梁端の接合を自動で付ける。|기하 관계에 따라 보 끝 접합을 자동으로 넣는다.|Beam-Joint Agent|
 接頭|Line-Joint|0|設定板殼邊線的接合方式。|シェル端部の接合条件を決める。|셸 가장자리의 접합 조건을 정한다.|Line-Joint|
@@ -41,6 +41,7 @@
 材料|Disassemble Material|0|讀出材料的各項性質。|材料の性質を取り出す。|재료의 성질을 꺼낸다.|Disassemble Material|
 分析|Analyse|1|一階線性靜力分析，算出位移。|一次の線形静的解析で変位を求める。|1차 선형 정적 해석으로 변위를 구한다.|Analyze|
 分析|AnalyseThII|1|二階分析，考慮軸力對變形的影響。|軸力の影響を含む二次解析を行う。|축력의 영향을 포함한 2차 해석을 한다.|Analyze Th II|
+分析|Analyse Nonlinear|1|非線性分析，載重分成多步加上去，每一步都重新算平衡。下拉選單可選 ArcLength、NewtonRaphson 或 Dynamic Relaxation。|非線形解析。荷重を段階に分け、段階ごとに釣り合いを計算し直す。ドロップダウンで ArcLength・NewtonRaphson・Dynamic Relaxation を選ぶ。|비선형 해석. 하중을 여러 단계로 나눠 단계마다 평형을 다시 계산한다. 드롭다운에서 ArcLength, NewtonRaphson, Dynamic Relaxation을 고른다.|Analyze Nonlinear WIP|
 分析|Large Deformation Analysis|1|逐步加載求大變形，可用來找形。只輸出位移。|段階的に載荷して大変形を求める。形態探索に使える。出力は変位のみ。|단계적으로 재하해 대변형을 구한다. 형태 찾기에 쓸 수 있다. 변위만 출력한다.|Large Deformation Analysis|
 分析|Eigen Modes|1|求模型的特徵模態，了解剛度弱的方向。|固有モードを求め、剛性の弱い方向を調べる。|고유 모드를 구해 강성이 약한 방향을 살핀다.|Eigen Modes|
 分析|Natural Vibrations|1|求自然振動的頻率與振形。|固有振動数と振動モードを求める。|고유 진동수와 진동 모드를 구한다.|Natural Vibrations|
@@ -48,6 +49,7 @@
 分析|Optimize Cross Section|0|依受力自動選擇最合適的斷面。|応力に応じて最適な断面を自動で選ぶ。|힘에 따라 알맞은 단면을 자동으로 고른다.|Optimize Cross Section|
 分析|BESO for Beams|1|逐步移除效率低的樑，做拓樸最佳化。|効率の低い梁を段階的に除き、位相最適化を行う。|효율이 낮은 보를 단계적으로 없애 위상 최적화를 한다.|BESO for Beams|
 分析|BESO for Shells|0|逐步移除效率低的板殼，做拓樸最佳化。|効率の低いシェルを段階的に除き、位相最適化を行う。|효율이 낮은 셸을 단계적으로 없애 위상 최적화를 한다.|BESO for Shells|
+分析|Optimize Reinforcement|1|依內力計算混凝土板殼需要多少鋼筋。斷面要先選 Shell RC Standard。|断面力から、コンクリートのシェルに必要な鉄筋量を求める。断面は先に Shell RC Standard を選ぶ。|단면력으로 콘크리트 셸에 필요한 철근량을 구한다. 단면은 먼저 Shell RC Standard를 골라야 한다.|Optimize Reinforcement|
 分析|Tension/Compression Eliminator|1|移除受拉或受壓的桿件，可模擬只能受拉的鋼索。|引張材または圧縮材を除く。引張専用のケーブルを表せる。|인장재나 압축재를 없앤다. 인장 전용 케이블을 표현할 수 있다.|Tension/Compression Eliminator|
 結果|Model View|1|顯示模型、變形、支承與載重。|モデル・変形・支点・荷重を表示する。|모델·변형·지점·하중을 표시한다.|Model View|
 結果|Beam View|1|以顏色顯示樑的應力、軸力、位移，並畫彎矩圖。|梁の応力・軸力・変位を色で示し、曲げモーメント図を描く。|보의 응력·축력·변위를 색으로 나타내고 휨모멘트도를 그린다.|Beam View|
@@ -67,7 +69,7 @@
 結果|Deformation Energy|1|輸出構件的變形能。|部材の変形エネルギーを出力する。|부재의 변형 에너지를 출력한다.|Deformation-Energy|
 結果|Element Query|1|查詢指定構件的資料。|指定した部材の情報を調べる。|지정한 부재의 정보를 조회한다.|Element Query|
 結果|Principal Strains Approximation|0|由變形估算主應變方向。|変形から主ひずみの方向を近似する。|변형으로 주변형률 방향을 근사한다.|Principal Strains Approximation|
-結果|Calculation Report|1|把模型與結果寫成計算書檔案。|モデルと結果を計算書ファイルに書き出す。|모델과 결과를 계산서 파일로 쓴다.||rep
+結果|Calculation Report|1|把模型與結果寫成計算書檔案。|モデルと結果を計算書ファイルに書き出す。|모델과 결과를 계산서 파일로 쓴다.||
 匯出與匯入|Export Model to DStV|1|匯出 DStV 檔給 RStab 或 Robot。|RStabやRobot用にDStVファイルを書き出す。|RStab이나 Robot용 DStV 파일로 내보낸다.|Export Model to RStab|
 匯出與匯入|Export Model to IFC|1|把模型匯出成 IFC 檔，可附上分析結果。|モデルをIFCファイルに書き出す。解析結果も含められる。|모델을 IFC 파일로 내보낸다. 해석 결과도 넣을 수 있다.||
 匯出與匯入|Import Model from IFC|1|從 IFC 檔讀入結構模型。|IFCファイルから構造モデルを読み込む。|IFC 파일에서 구조 모델을 읽어 온다.||
@@ -76,7 +78,9 @@
 匯出與匯入|Export Model to SAF|1|匯出 SAF 格式的 Excel 檔，給其他結構軟體讀取。|SAF 形式の Excel ファイルを書き出し、他の構造ソフトに渡す。|SAF 형식의 Excel 파일을 내보내 다른 구조 프로그램에 넘긴다.||saf
 匯出與匯入|Export Model to JSON/BSON|1|把模型存成 JSON 或 BSON，方便保存或傳給其他程式。|モデルを JSON または BSON に保存し、他のプログラムに渡せるようにする。|모델을 JSON 또는 BSON으로 저장해 다른 프로그램에 넘길 수 있게 한다.||
 匯出與匯入|Import Model from JSON / BSON|0|從 JSON 或 BSON 讀回模型。|JSON または BSON からモデルを読み込む。|JSON 또는 BSON에서 모델을 읽어 온다.||
-工具|Mesh Breps|1|把多個 Brep 一起轉成節點對齊的網格。|複数のBrepを節点のそろったメッシュにする。|여러 Brep을 절점이 맞는 메시로 바꾼다.|Mesh Breps|
+工具|Mesh Breps|1|把多個 Brep 一起轉成節點對齊的網格。可用 Mesh Refinement 局部加密。|複数のBrepを節点のそろったメッシュにする。Mesh Refinement で部分的に細かくできる。|여러 Brep을 절점이 맞는 메시로 바꾼다. Mesh Refinement로 일부만 촘촘하게 할 수 있다.|Mesh Breps|
+工具|Mesh Refinement|1|指定點或曲線附近的網格要多密，接到 Mesh Breps 或 Remesh。半徑內用指定尺寸，往外逐漸變大。|点や曲線の近くのメッシュの細かさを決め、Mesh Breps か Remesh につなぐ。半径の内側は指定サイズ、外側へ徐々に粗くなる。|점이나 곡선 근처의 메시 밀도를 정해 Mesh Breps나 Remesh에 연결한다. 반경 안은 지정한 크기이고 바깥으로 갈수록 커진다.||
+工具|Remesh|1|把現有的網格重新切成指定尺寸。尺寸單位是公尺，太小會因記憶體不足而停止。|既存のメッシュを指定サイズに切り直す。単位はメートルで、小さすぎるとメモリ不足で止まる。|기존 메시를 지정한 크기로 다시 나눈다. 단위는 미터이며 너무 작으면 메모리 부족으로 멈춘다.||
 工具|Curve-Curve Intersection|0|在曲線彼此的交點處打斷。組模型前很常用。|曲線同士の交点で分割する。モデルを組む前によく使う。|곡선끼리의 교점에서 끊는다. 모델을 만들기 전에 자주 쓴다.|Line-Line Intersection|
 工具|Remove Duplicate Lines|0|移除重複的線。|重複した線を除く。|중복된 선을 없앤다.|Remove Duplicate Lines|
 工具|Remove Duplicate Points|0|移除重複的點。|重複した点を除く。|중복된 점을 없앤다.|Remove Duplicate Points|
@@ -91,7 +95,7 @@
 工具|Stitches|0|在樑組之間自動編織連接桿。|梁の組の間に接続材を自動で配置する。|보 묶음 사이에 연결재를 자동으로 넣는다.|Stitch|
 工具|Mapper|0|把 Interpolate Shapes 或 Stitches 的對應套用到模型，用參數控制變化。|Interpolate Shapes や Stitches の対応をモデルに適用し、パラメータで変化させる。|Interpolate Shapes나 Stitches의 대응을 모델에 적용하고 매개변수로 변화시킨다.||
 工具|Surface To Truss|0|在曲面上自動排出桁架桿件的線。|曲面上にトラス部材の線を自動で並べる。|곡면 위에 트러스 부재 선을 자동으로 배치한다.||
-工具|Cross Section Properties|0|由封閉折線算出斷面積、慣性矩與斷面模數。|閉じたポリラインから断面積・断面二次モーメント・断面係数を求める。|닫힌 폴리라인으로 단면적·단면2차모멘트·단면계수를 구한다.||
+工具|Cross Section Properties|1|由封閉折線算出斷面積、慣性矩與斷面模數。|閉じたポリラインから断面積・断面二次モーメント・断面係数を求める。|닫힌 폴리라인으로 단면적·단면2차모멘트·단면계수를 구한다.||
 工具|Principal States Transformation|0|把兩個主方向的向量換算成指定方向的分量。|2つの主方向ベクトルを指定方向の成分に変換する。|두 주방향 벡터를 지정한 방향의 성분으로 바꾼다.||
 工具|LocalVector|0|把向量換成指定平面的局部座標。|ベクトルを指定した平面の局所座標に変換する。|벡터를 지정한 평면의 국부 좌표로 바꾼다.||
 工具|User Iso-Lines|0|在板殼上沿指定數值畫等值線。|シェル上に指定した値の等値線を描く。|셸 위에 지정한 값의 등치선을 그린다.||

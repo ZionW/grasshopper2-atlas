@@ -11,9 +11,9 @@ BK[k]={k,n:BN[k],h:k+'.list-',D,CN,C:Object.fromEntries(CN.map(c=>[c,[bl(c)]])),
 GSP=t=>t?t.split('>').map(a=>a.split(',').map(x=>x.trim()).filter(Boolean)):[[],[]],
 // BG 的值是圖例，或 [圖例,原名]（和別顆共用）
 bgg=(k,n)=>{const g=BG[k]?.[n];return g&&(Array.isArray(g)?g:[g,n])},
-// Karamba：3.1 的名稱找不到圖例時，改用 2.2 的舊名
+// Karamba：3.x 的名稱找不到圖例時，改用 2.2 的舊名
 kag=n=>{const r=KA.find(r=>r[1]===n);for(const m of[n,...r[3][3].split(',')]){const q=m&&bgg('ka',m);if(q)return q}},
-KAX={rep:'在 Rhino 9（9.0.26300）實測時失敗：缺少 Microsoft.Extensions.Configuration 組件，沒有產生檔案。',saf:'實測時，斷面沒有名稱會讓匯出中止。請先在 Cross-section 的 Name 輸入填入名稱。'},
+KAX={saf:'在 Rhino 9（9.1.26315）實測時失敗：缺少 Microsoft.Extensions.Configuration 組件，只產生空檔案。斷面沒有名稱時也會中止。',eoe:'3.1 的名稱是 Eccentricity on Beam。實測柱頂受壓 100 kN、偏心 10 cm，彎矩是 10 kN·m，和手算相同。'},
 // 官方對應優先；本站建議的對應也沿用圖例，S1 指定用第幾個
 S1={Centroid:1,Circumcentre:1,Incentre:1,Orthocentre:1,Barycentric:1,'Point On Curve':1,'Segment Lengths':1,'Set Union':1,'Mesh Sphere':1,InCircle:1},
 g1g=(r,i)=>{const A=r[4].filter(j=>G[DATA[j][1]]);return A[S1[r[0]]]??A[0]},
