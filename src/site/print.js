@@ -27,7 +27,7 @@ const r9=`<section id=r9><header class=hd><h2>Rhino 9</h2></header><div class=tw
 const ix=`<section id=ix><header class=hd><h2>${U('英文名稱索引')}<small>Index</small></h2></header><div class=c5>${(()=>{let g='';return DATA.map((d,i)=>[d[1],i]).sort((a,b)=>a[0].localeCompare(b[0],'en')).map(([n,i])=>{const k=n[0].toUpperCase(),h=k===g?'':`<h5>${k}</h5>`;g=k;return`${h}<p>${esc(n)} ${ref(i)}</p>`}).join('')})()}</div></section>`;
 const F=document.body.style.fontFamily,T=document.title,AI=`<p class=ai>${U('本站內容由 AI 生成，可能會有錯誤。使用前請查證官方文件，並在 Rhino 裡實際測試。')}</p>`;
 const CR=`<p class=cr>${U('非官方資料。')} ${U('圖例是在網頁裡重寫的簡化示範，用來看懂概念；數值與邊界情況以 Grasshopper 2 實際運算為準。')} ${[
-'中文名稱與說明為本圖鑑自行撰寫，並非官方譯名。參考資料為 McNeel 官方 Grasshopper 2 文件（Rhino 9.4，2026 年 12 月 14 日版）。範例截圖為 Rhino 9 與 Grasshopper 2 的實際畫面，電池圖示與軟體介面的著作權屬 Robert McNeel & Associates。',
+'中文名稱與說明為本圖鑑自行撰寫，並非官方譯名。參考資料為 McNeel 官方 Grasshopper 2 文件（Rhino 9.4，2026 年 12 月 26 日版）。範例截圖為 Rhino 9 與 Grasshopper 2 的實際畫面，電池圖示與軟體介面的著作權屬 Robert McNeel & Associates。',
 '名称と説明は独自に作成したもので、公式訳ではありません。日本語は機械的に組み立てた訳を含み、ネイティブの校正は受けていません。参考資料：McNeel 公式 Grasshopper 2 ドキュメント（Rhino 9.4、2026年12月14日版）。例の画面は Rhino 9 と Grasshopper 2 の実際の画面で、コンポーネントのアイコンとソフトウェア画面の著作権は Robert McNeel & Associates にあります。',
 '이름과 설명은 직접 작성한 것이며 공식 번역이 아닙니다. 한국어는 기계적으로 조합한 번역을 포함하며 원어민 교정을 거치지 않았습니다. 참고 자료: McNeel 공식 Grasshopper 2 문서(Rhino 9.4, 2026년 12월 14일판). 예제 화면은 Rhino 9과 Grasshopper 2의 실제 화면이며 컴포넌트 아이콘과 소프트웨어 화면의 저작권은 Robert McNeel & Associates에 있습니다.'][l]} ${U('網頁版可以拖動圖例：')} <a href="${SITE}">${SITE.replace('https://','')}</a></p>`;
 const front=(text,list)=>`<section class=cover><div class=ct><h1>Grasshopper 2<span>${T.replace('Grasshopper 2 ','')}</span></h1><p>${text}<br><b>${U('內容由 AI 生成，可能會有錯誤。')}</b></p></div><div class=mo>${pick.join('')}</div></section><section class=toc><div><h2>${U('目錄')}</h2><p>${U('每顆電池前面的數字是本書編號，對照表與索引都用這個編號。編號依分類排列，沿著頁面往後翻就找得到。')}</p></div><ol>${list.map(t=>`<li><a href="#${t[0]}"><b>${t[1]}</b><small>${t[2]}</small><span>${t[3].toLocaleString()}</span></a></li>`).join('')}</ol>${AI}${CR}</section>`;
@@ -35,8 +35,8 @@ const front=(text,list)=>`<section class=cover><div class=ct><h1>Grasshopper 2<s
 const SEC={gh1:diff,ex:exs,g1,k2:kk,ka,pl,r9,ui},pd=pk.split(/(?=<section id=p-)/);PBK.forEach((k,i)=>SEC[k]=pd[i]);
 const TT={gh1:U('新舊對照'),ex:U('經典範例'),pl:U('常用外掛'),r9:'Rhino 9',ui:U('介面')};
 globalThis.gh2zone=async z=>{const t=!z||z==='g2'?T:TT[z]??U('{} 圖鑑',BN[z]);let h;
-if(!z)h=front(U('全部 1,425 顆電池的用途、輸入輸出與圖例，加上 Grasshopper 1、Kangaroo 2、Karamba3D、Ladybug、Honeybee、VisualARQ 3 等外掛與 Rhino 9 專區。'),toc)+cats+diff+exs+g1+kk+ka+pl+pk+r9+ui+ix;
-else if(z==='g2')h=front(U('全部 1,425 顆電池的用途、輸入輸出與圖例。'),[...toc.slice(0,CN.length),toc.at(-1)])+cats+ix;
+if(!z)h=front(U('全部 1,432 顆電池的用途、輸入輸出與圖例，加上 Grasshopper 1、Kangaroo 2、Karamba3D、Ladybug、Honeybee、VisualARQ 3 等外掛與 Rhino 9 專區。'),toc)+cats+diff+exs+g1+kk+ka+pl+pk+r9+ui+ix;
+else if(z==='g2')h=front(U('全部 1,432 顆電池的用途、輸入輸出與圖例。'),[...toc.slice(0,CN.length),toc.at(-1)])+cats+ix;
 else{const g=[...SEC[z].matchAll(/<article class="im"><img[^>]+>/g)].map(m=>m[0].slice(20)),n=g.length<4?0:g.length<8?4:8;h=`<section class="zc${n?' zm':''}"><div><h1>${t}</h1>${BK[z]?`<p>${U('{} 顆電池',BK[z].D.length)}</p>`:''}<p>${U('內容由 AI 生成，可能會有錯誤。')}</p></div>${n?`<div class=zg>${Array.from({length:n},(_,i)=>g[Math.floor((i+.5)*g.length/n)]).join('')}</div>`:''}</section>${z==='ex'?`<div class="k6 ze">${EX.map((x,i)=>`<a href="#ex-${i+1}"><img src="${EXI[i]}"><h4>${i+1}. ${U(x.n)}</h4><p>${U(x.s)}</p></a>`).join('')}</div>`:''}${SEC[z]}<section class=zf>${AI}${CR}</section>`}
 document.head.innerHTML='<meta charset=utf-8><title>'+t+'</title><style>'+PCSS.replace('content:"Grasshopper 2"',`content:"${t}"`)+'</style>';document.body.className=z&&z!=='g2'?'z':'';document.body.style.fontFamily=F;document.body.innerHTML=h;
 // 指到別本 PDF 的編號，改成連到網站上的那顆電池

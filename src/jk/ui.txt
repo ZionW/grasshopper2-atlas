@@ -16,7 +16,7 @@ Grasshopper 2 電池圖鑑|Grasshopper 2 コンポーネント図鑑|Grasshopper
 圖例是在網頁裡重寫的簡化示範，用來看懂概念；數值與邊界情況以 Grasshopper 2 實際運算為準。|図解は概念を理解するためにウェブ用に書き直した簡略版です。数値や境界条件は実際の Grasshopper 2 の計算結果を優先してください。|그림은 개념을 이해하기 위해 웹용으로 다시 만든 간략한 시연입니다. 수치와 경계 조건은 실제 Grasshopper 2 계산을 기준으로 하세요.
 中文名稱與說明為本圖鑑自行撰寫，並非官方譯名。電池外觀圖片取自官方文件，著作權屬 Robert McNeel &amp; Associates。參考資料：|名称と説明は本図鑑が独自に作成したもので、公式訳ではありません。日本語は機械的に組み立てた訳を含み、ネイティブの校正は受けていません。コンポーネント画像は公式ドキュメントのもので、著作権は Robert McNeel &amp; Associates にあります。参考資料：|이름과 설명은 이 도감이 직접 작성한 것이며 공식 번역이 아닙니다. 한국어는 기계적으로 조합한 번역을 포함하며 원어민 교정을 거치지 않았습니다. 컴포넌트 이미지는 공식 문서에서 가져왔으며 저작권은 Robert McNeel &amp; Associates에 있습니다. 참고 자료:
 McNeel 官方 Grasshopper 2 文件|McNeel 公式 Grasshopper 2 ドキュメント|McNeel 공식 Grasshopper 2 문서
-（Rhino 9.4，2026 年 12 月 14 日版）。|（Rhino 9.4、2026年12月14日版）。|(Rhino 9.4, 2026년 12월 14일판).
+（Rhino 9.4，2026 年 12 月 26 日版）。|（Rhino 9.4、2026年12月26日版）。|(Rhino 9.4, 2026년 12월 26일판).
 輸入|入力|입력
 輸出|出力|출력
 空清單|空のリスト|빈 리스트
@@ -213,7 +213,7 @@ X 比例|X 比率|X 비율
 把輪廓變成有厚度的板|輪郭を厚みのある板にする|윤곽을 두께 있는 판으로 만들기
 Extrude Slab 直接吃封閉曲線，舊作法的 Boundary Surfaces 加 Extrude 可以併成一顆。|Extrude Slab は閉じた曲線を直接受け取るため、Boundary Surfaces と Extrude を1つにまとめられます。|Extrude Slab은 닫힌 곡선을 바로 받으므로 Boundary Surfaces와 Extrude를 하나로 합칠 수 있습니다.
 分類|分類|분류
-全部 1,425 顆電池的用途、輸入輸出與圖例，加上 Grasshopper 1 對照表、六個重做範例與 Kangaroo 2 專區。|全1,425コンポーネントの用途・入出力・図解に、Grasshopper 1 対応表、6つの例、Kangaroo 2 特集を収録。|컴포넌트 1,425개의 용도, 입출력, 그림과 Grasshopper 1 대응표, 여섯 가지 예제, Kangaroo 2 특집을 담았습니다.
+全部 1,432 顆電池的用途、輸入輸出與圖例，加上 Grasshopper 1 對照表、六個重做範例與 Kangaroo 2 專區。|全1,432コンポーネントの用途・入出力・図解に、Grasshopper 1 対応表、6つの例、Kangaroo 2 特集を収録。|컴포넌트 1,432개의 용도, 입출력, 그림과 Grasshopper 1 대응표, 여섯 가지 예제, Kangaroo 2 특집을 담았습니다.
 目錄|目次|차례
 每顆電池前面的數字是本書編號，對照表與索引都用這個編號。編號依分類排列，沿著頁面往後翻就找得到。|各コンポーネントの前の数字は本書の番号です。対応表と索引もこの番号を使います。番号は分類順に並んでいます。|컴포넌트 앞의 숫자는 이 책의 번호입니다. 대응표와 색인도 이 번호를 씁니다. 번호는 분류 순서대로 배열됩니다.
 英文名稱索引|英語名索引|영어 이름 색인
@@ -313,7 +313,7 @@ Rhino 9 的檔案舊版打不開。交給別人之前，用另存新檔選擇較
 Rhino 9 的重點是更好的曲面補面與圓角、相同的 Windows 與 Mac 介面，以及內建的 Grasshopper 2。這裡整理和建模、製圖與 Grasshopper 最相關的變化。|Rhino 9では、パッチとフィレットの改善、WindowsとMacで共通の画面、Grasshopper 2の付属が主な変更点です。ここではモデリング・製図・Grasshopperに関わる変化をまとめます。|Rhino 9의 핵심은 개선된 패치와 필렛, Windows와 Mac의 같은 화면, 내장된 Grasshopper 2입니다. 여기서는 모델링·제도·Grasshopper와 관련이 큰 변화를 정리합니다.
 Rhino 物件管理|Rhinoオブジェクト管理|Rhino 객체 관리
 Shift＋拖線|Shift＋ドラッグ|Shift + 끌기
-下載次數取自 Rhino 套件伺服器，查詢日期 2026 年 12 月 15 日，只計算 Package Manager 的下載。Ladybug Tools 與 Wallacei 以各自網站發布，沒有數字。|ダウンロード数はRhinoのパッケージサーバーの値で、2026年12月15日に確認しました。Package Manager経由の分だけを含みます。Ladybug ToolsとWallaceiは各サイトで配布されているため数値がありません。|다운로드 수는 Rhino 패키지 서버의 값이며 2026년 12월 15일에 확인했습니다. Package Manager로 받은 횟수만 포함합니다. Ladybug Tools와 Wallacei는 각자의 사이트에서 배포하여 수치가 없습니다.
+下載次數取自 Rhino 套件伺服器，查詢日期 2026 年 12 月 27 日，只計算 Package Manager 的下載。Ladybug Tools 與 Wallacei 以各自網站發布，沒有數字。|ダウンロード数はRhinoのパッケージサーバーの値で、2026年12月27日に確認しました。Package Manager経由の分だけを含みます。Ladybug ToolsとWallaceiは各サイトで配布されているため数値がありません。|다운로드 수는 Rhino 패키지 서버의 값이며 2026년 12월 27일에 확인했습니다. Package Manager로 받은 횟수만 포함합니다. Ladybug Tools와 Wallacei는 각자의 사이트에서 배포하여 수치가 없습니다.
 下載頁|ダウンロードページ|다운로드 페이지
 不顯示過程，直接給最後結果。適合接在其他運算或最佳化後面。|途中を表示せず、最終結果だけを出す。他の計算や最適化と組み合わせやすい。|과정을 보여 주지 않고 최종 결과만 낸다. 다른 계산이나 최적화와 함께 쓰기 좋다.
 主要功用|主な用途|주요 용도
@@ -450,7 +450,7 @@ Shift＋拖線|Shift＋ドラッグ|Shift + 끌기
 變換|変形|변형
 顯示|表示|표시
 網格|メッシュ|메시
-全部 1,425 顆電池的用途、輸入輸出與圖例，加上 Grasshopper 1、Kangaroo 2、Karamba3D、Ladybug、Honeybee、VisualARQ 3 等外掛與 Rhino 9 專區。|全1,425コンポーネントの用途・入出力・図例に加え、Grasshopper 1・Kangaroo 2・Karamba3D・Ladybug・Honeybee・VisualARQ 3などのプラグイン・Rhino 9の章を収録。|1,425개 컴포넌트의 용도·입출력·그림과 함께 Grasshopper 1, Kangaroo 2, Karamba3D, Ladybug·Honeybee·VisualARQ 3 등의 플러그인, Rhino 9 장을 담았습니다.
+全部 1,432 顆電池的用途、輸入輸出與圖例，加上 Grasshopper 1、Kangaroo 2、Karamba3D、Ladybug、Honeybee、VisualARQ 3 等外掛與 Rhino 9 專區。|全1,432コンポーネントの用途・入出力・図例に加え、Grasshopper 1・Kangaroo 2・Karamba3D・Ladybug・Honeybee・VisualARQ 3などのプラグイン・Rhino 9の章を収録。|1,432개 컴포넌트의 용도·입출력·그림과 함께 Grasshopper 1, Kangaroo 2, Karamba3D, Ladybug·Honeybee·VisualARQ 3 등의 플러그인, Rhino 9 장을 담았습니다.
 內容由 AI 生成，可能會有錯誤。|内容はAIが生成したもので、誤りを含む可能性があります。|내용은 AI가 생성했으며 오류가 있을 수 있습니다.
 點外掛名稱會開啟 Rhino 的 Package Manager，電腦需先裝好 Rhino。Ladybug Tools 與 Wallacei 會連到官方網站。|プラグイン名を押すとRhinoのPackage Managerが開く（Rhinoが必要）。Ladybug ToolsとWallaceiは公式サイトにつながる。|플러그인 이름을 누르면 Rhino의 Package Manager가 열린다(Rhino 필요). Ladybug Tools와 Wallacei는 공식 사이트로 연결된다.
 10 公尺風速|高さ10 mの風速|높이 10 m 풍속
@@ -462,8 +462,8 @@ Shift＋拖線|Shift＋ドラッグ|Shift + 끌기
 90% 接受|90% が許容|90% 수용
 Cell Size 從大的數值開始，確認形狀後再縮小。|Cell Size は大きい値から始め、形を確かめてから小さくします。|Cell Size는 큰 값에서 시작해 형태를 확인한 뒤 줄입니다.
 Grasshopper 2 沒有直接對應的電池。|Grasshopper 2 に直接対応するコンポーネントはありません。|Grasshopper 2에 바로 대응하는 컴포넌트가 없습니다.
-Honeybee 1.10，查詢日期 2026 年 12 月 15 日。|Honeybee 1.10。2026年12月15日に確認。|Honeybee 1.10. 2026년 12월 15일에 확인했습니다.
-Ladybug 1.10，查詢日期 2026 年 12 月 15 日。|Ladybug 1.10。2026年12月15日に確認。|Ladybug 1.10. 2026년 12월 15일에 확인했습니다.
+Honeybee 1.10，查詢日期 2026 年 12 月 27 日。2026 年 7 月新增五個採光檢核流程：LEED v4.1 兩種，以及 WELL v2、BREEAM 4b、EN 17037，放在 Honeybee Radiance 的 Recipes。電池清單還沒有收錄。|Honeybee 1.10。2026年12月27日に確認。2026年7月に昼光の適合確認レシピが5つ追加されました。LEED v4.1 が2種類と、WELL v2、BREEAM 4b、EN 17037 です。Honeybee Radiance の Recipes にあります。コンポーネント一覧にはまだ載せていません。|Honeybee 1.10. 2026년 12월 27일에 확인했습니다. 2026년 7월에 주광 적합성 검토 레시피 다섯 개가 추가되었습니다. LEED v4.1 두 가지와 WELL v2, BREEAM 4b, EN 17037이며 Honeybee Radiance의 Recipes에 있습니다. 컴포넌트 목록에는 아직 싣지 않았습니다.
+Ladybug 1.10，查詢日期 2026 年 12 月 27 日。官方支援清單還沒有 Rhino 9。論壇有人在 Windows 版 Rhino 9.2 遇到無法匯入 ladybug 的錯誤，把 ladybug_tools 的 site-packages 資料夾加進 Rhino 的 Python 搜尋路徑後解決。我們沒有測試。|Ladybug 1.10。2026年12月27日に確認。公式の対応一覧に Rhino 9 はまだありません。フォーラムには、Windows 版 Rhino 9.2 で ladybug を読み込めず、ladybug_tools の site-packages フォルダを Rhino の Python 検索パスに追加して解決した例があります。当サイトでは試していません。|Ladybug 1.10. 2026년 12월 27일에 확인했습니다. 공식 지원 목록에 Rhino 9는 아직 없습니다. 포럼에는 Windows용 Rhino 9.2에서 ladybug를 가져오지 못했지만 ladybug_tools의 site-packages 폴더를 Rhino의 Python 검색 경로에 추가해 해결한 사례가 있습니다. 직접 시험하지는 않았습니다.
 Ladybug Tools 團隊|Ladybug Tools チーム|Ladybug Tools 팀
 Mac 可安裝。採光要另裝 Radiance，能源要另裝 OpenStudio。|Mac に入れられます。昼光解析には Radiance、エネルギー解析には OpenStudio が別に必要です。|Mac에 설치할 수 있습니다. 주광 해석에는 Radiance, 에너지 해석에는 OpenStudio가 따로 필요합니다.
 Mac 外掛討論串|Mac 用プラグインのスレッド|Mac 플러그인 토론
@@ -771,7 +771,7 @@ Y 數量|Y の数|Y 개수
 體素大小|ボクセルの大きさ|복셀 크기
 點半徑|点の半径|점 반지름
 {} 圖鑑|{} 図鑑|{} 도감
-全部 1,425 顆電池的用途、輸入輸出與圖例。|全1,425コンポーネントの用途・入出力・図例を収録。|컴포넌트 1,425개의 용도·입출력·그림을 담았습니다.
+全部 1,432 顆電池的用途、輸入輸出與圖例。|全1,432コンポーネントの用途・入出力・図例を収録。|컴포넌트 1,432개의 용도·입출력·그림을 담았습니다.
 下載這個專區的 PDF|この章のPDFを保存|이 구역 PDF 받기
 {} 頁|{}ページ|{}쪽
 每個專區各有一份 PDF，只下載需要的就好。|PDFは章ごとに分かれています。必要なものだけ保存できます。|구역마다 PDF가 따로 있습니다. 필요한 것만 받으세요.
@@ -1109,7 +1109,7 @@ Rectangular 排出 3 × 2 格、每格 4 m 的格點，共 12 個點，攤平後
 用 Rectangle 畫 8 m × 6 m 的矩形，同一條曲線同時接到 Wall 與 Slab。Wall Options 的 Style 用面板填入樣式名稱「預設」（英文介面是 Default），高度用滑桿設成 320 cm。Rhino 檔案的單位是公分。|Rectangle で 8 m × 6 m の矩形を描き、同じ曲線を Wall と Slab の両方につなぐ。Wall Options の Style にはパネルでスタイル名「既定」（英語版では Default）を入れ、高さはスライダーで 320 cm にする。Rhino ファイルの単位はセンチメートル。|Rectangle로 8 m × 6 m 직사각형을 그리고 같은 곡선을 Wall과 Slab에 함께 연결한다. Wall Options의 Style에는 패널로 스타일 이름 '기본'(영어판은 Default)을 넣고 높이는 슬라이더로 320 cm로 한다. Rhino 파일의 단위는 센티미터다.
 柱的 VisualARQ Volume 讀到 182.25 m³，是正確值的 270 倍，剛好多乘了一次柱高。用 VisualARQ Explode 拆成實體後，Rhino 算出的體積是 0.675 m³。這可能是 3.12 SR2 的問題，統計柱的數量前，建議先拆成實體再算。|柱の VisualARQ Volume は 182.25 m³ で、正しい値の 270 倍、ちょうど柱の高さをもう一度掛けた値だった。VisualARQ Explode でソリッドに分けると、Rhino で求めた体積は 0.675 m³。3.12 SR2 の不具合の可能性があるため、柱の数量を拾うときは先にソリッドに分けてから計算するとよい。|기둥의 VisualARQ Volume은 182.25 m³로 올바른 값의 270배, 즉 기둥 높이를 한 번 더 곱한 값이었다. VisualARQ Explode로 솔리드로 나누면 Rhino가 구한 부피는 0.675 m³다. 3.12 SR2의 문제일 수 있으니 기둥 물량을 셀 때는 먼저 솔리드로 나눈 뒤 계산하는 것이 좋다.
 三個範例都在 Windows 版 Rhino 9（9.0.26300）的 Grasshopper 1 用 VisualARQ 3.12 SR2（Build 14590）執行。數值讀自 VisualARQ Area、Volume、Thickness 與 VisualARQ Explode 的輸出，再換算成公尺。|3 つの例はすべて Windows 版 Rhino 9（9.0.26300）の Grasshopper 1 で VisualARQ 3.12 SR2（Build 14590）を使って実行した。数値は VisualARQ Area・Volume・Thickness と VisualARQ Explode の出力を読み、メートルに換算した。|세 예제 모두 Windows용 Rhino 9(9.0.26300)의 Grasshopper 1에서 VisualARQ 3.12 SR2(Build 14590)로 실행했다. 수치는 VisualARQ Area·Volume·Thickness와 VisualARQ Explode의 출력을 읽어 미터로 환산했다.
-電池清單在 2026 年 12 月 16 日依 Windows 版 Rhino 9 上的 3.12 SR2 實機整理，共 304 顆：230 顆在 VisualARQ 分頁，74 顆在 Params 分頁的 Architectural 群組。下載頁目前提供 3.13.1。支援 Rhino 7 與 8，2026 年 8 月的 3.11 版起支援 Rhino 9。試用期滿後會變成檢視模式，不能儲存 VisualARQ 物件。|コンポーネント一覧は 2026 年 12 月 16 日に Windows 版 Rhino 9 の 3.12 SR2 で実機確認したもので、全 304 個。230 個が VisualARQ タブ、74 個が Params タブの Architectural グループにある。ダウンロードページでは現在 3.13.1 を配布。Rhino 7 と 8 に対応し、2026 年 8 月の 3.11 から Rhino 9 にも対応。試用期間が終わると閲覧モードになり、VisualARQ オブジェクトを保存できない。|컴포넌트 목록은 2026년 12월 16일 Windows용 Rhino 9의 3.12 SR2에서 직접 확인한 것으로 모두 304개다. 230개는 VisualARQ 탭, 74개는 Params 탭의 Architectural 그룹에 있다. 다운로드 페이지는 현재 3.13.1을 제공한다. Rhino 7과 8을 지원하며 2026년 8월 3.11부터 Rhino 9도 지원한다. 체험 기간이 끝나면 보기 모드가 되어 VisualARQ 객체를 저장할 수 없다.
+電池清單在 2026 年 12 月 16 日依 Windows 版 Rhino 9 上的 3.12 SR2 實機整理，共 304 顆：230 顆在 VisualARQ 分頁，74 顆在 Params 分頁的 Architectural 群組。2026 年 12 月 27 日查詢時，最新版是 3.13.2。3.13 起需要 Rhino 9 SR1 或 Rhino 8 SR35。用 3.13 在 Rhino 9 存的資料，3.12 以前的版本打不開。支援 Rhino 7 與 8，2026 年 8 月的 3.11 版起支援 Rhino 9。試用期滿後會變成檢視模式，不能儲存 VisualARQ 物件。|コンポーネント一覧は 2026 年 12 月 16 日に Windows 版 Rhino 9 の 3.12 SR2 で実機確認したもので、全 304 個。230 個が VisualARQ タブ、74 個が Params タブの Architectural グループにある。2026 年 12 月 27 日時点の最新版は 3.13.2。3.13 からは Rhino 9 SR1 または Rhino 8 SR35 が必要。3.13 を使って Rhino 9 で保存したデータは、3.12 以前では開けない。Rhino 7 と 8 に対応し、2026 年 8 月の 3.11 から Rhino 9 にも対応。試用期間が終わると閲覧モードになり、VisualARQ オブジェクトを保存できない。|컴포넌트 목록은 2026년 12월 16일 Windows용 Rhino 9의 3.12 SR2에서 직접 확인한 것으로 모두 304개다. 230개는 VisualARQ 탭, 74개는 Params 탭의 Architectural 그룹에 있다. 2026년 12월 27일 기준 최신 버전은 3.13.2다. 3.13부터 Rhino 9 SR1 또는 Rhino 8 SR35가 필요하다. 3.13으로 Rhino 9에서 저장한 데이터는 3.12 이하에서 열 수 없다. Rhino 7과 8을 지원하며 2026년 8월 3.11부터 Rhino 9도 지원한다. 체험 기간이 끝나면 보기 모드가 되어 VisualARQ 객체를 저장할 수 없다.
 操作|操作|조작
 作用|働き|기능
 說明文件|ヘルプ|도움말
@@ -1934,3 +1934,29 @@ Karamba3D 專區更新到 3.3.26356，收錄 104 顆電池，四個實機範例�
 加密次數|細分の回数|세분 횟수
 影響半徑|影響半径|영향 반경
 {} 個三角形|三角形 {} 個|삼각형 {}개
+大圈是樹冠範圍，小圈是樹幹底部|大きい円は樹冠の範囲、小さい円は幹の根元|큰 원은 수관 범위, 작은 원은 줄기 밑동
+在兩條折線切開，變成 3 個面|2本の折れ目で切り、3つの面にする|꺾인 선 두 곳에서 잘라 면 3개로 나눔
+移動點或改變等值，曲線跟著變|点を動かすか値を変えると曲線も変わる|점을 옮기거나 값을 바꾸면 곡선도 바뀜
+在 9.2.26342 版裡，這顆電池的名稱是 Group By K Means，沒有連字號。|9.2.26342 では、名前がハイフンなしの Group By K Means です。|9.2.26342 버전에서는 이름이 하이픈 없는 Group By K Means입니다.
+9.4 的官方文件已經移除這顆電池。它在 9.2.26342 版裡還有。|9.4 の公式ドキュメントからは削除されています。9.2.26342 にはまだあります。|9.4 공식 문서에서는 삭제되었습니다. 9.2.26342 버전에는 아직 있습니다.
+3.13 發行記錄|3.13 リリースノート|3.13 릴리스 노트
+9.4 測試版|9.4 テスト版|9.4 테스트 버전
+官方 Grasshopper 2 文件改依 9.4 整理，共 1,431 顆電池。|公式の Grasshopper 2 ドキュメントが 9.4 に更新され、全1,431個になりました。|공식 Grasshopper 2 문서가 9.4 기준으로 바뀌어 모두 1,431개입니다.
+新增 7 顆：Select Stream、Display·Colour From Gradient、Forest、Plant、Set Viewport、Split Kinky Faces、Field Isocurves。|追加は7個：Select Stream、Display·Colour From Gradient、Forest、Plant、Set Viewport、Split Kinky Faces、Field Isocurves。|새로 추가된 7개: Select Stream, Display·Colour From Gradient, Forest, Plant, Set Viewport, Split Kinky Faces, Field Isocurves.
+Merge Coplanar Facets 從文件移除。Clean Tree 的 Remove Invalids 改名為 Nullify Invalids，無效值會換成空值，不會直接刪掉。|Merge Coplanar Facets は削除されました。Clean Tree の Remove Invalids は Nullify Invalids に変わり、無効値は削除されず null に置き換わります。|Merge Coplanar Facets는 삭제되었습니다. Clean Tree의 Remove Invalids는 Nullify Invalids로 바뀌었고, 무효 값은 삭제되지 않고 null로 바뀝니다.
+9.3 候選版|9.3 リリース候補|9.3 릴리스 후보
+Grasshopper 1 的 ShapeMap 可以把有厚度的立體圖樣貼到造型上，例如編織曲線、網格或 SubD 浮雕。|Grasshopper 1 の ShapeMap が、編んだ曲線やメッシュ・SubD のレリーフなど、厚みのある立体パターンにも対応しました。|Grasshopper 1의 ShapeMap이 엮인 곡선이나 메시·SubD 부조처럼 두께가 있는 입체 패턴도 매핑할 수 있습니다.
+Grasshopper 2 新增 Rectangle From Centre，並修正曲線圖表、滑桿與實體聯集的錯誤。|Grasshopper 2 に Rectangle From Centre が追加され、グラフマッパー、スライダー、ソリッドの和の不具合が修正されました。|Grasshopper 2에 Rectangle From Centre가 추가되고 그래프 매퍼, 슬라이더, 솔리드 합집합 오류가 수정되었습니다.
+修正 Windows 上切換 Grasshopper 2 語言或縮放畫布時可能當機的問題。|Windows で Grasshopper 2 の言語切り替えやキャンバスの拡大縮小時に落ちることがある問題を修正。|Windows에서 Grasshopper 2 언어를 바꾸거나 캔버스를 확대·축소할 때 종료될 수 있던 문제를 수정했습니다.
+大量修正 DWG 匯入與匯出，包含標註、引線、剖面線與字型。|寸法、引出線、ハッチング、フォントなど、DWG の読み書きを多数修正。|치수, 지시선, 해치, 글꼴 등 DWG 가져오기와 내보내기를 다수 수정했습니다.
+9.2 正式版|9.2 正式版|9.2 정식 버전
+網格布林運算更可靠，改善破洞與結果受輸入順序影響的問題。|メッシュのブール演算が安定し、穴があく問題や入力順で結果が変わる問題が改善。|메시 부울 연산이 안정되어 구멍이 생기거나 입력 순서에 따라 결과가 달라지는 문제가 개선되었습니다.
+STEP 匯入修正多種缺面、未修剪與露邊的情況。|STEP の読み込みで、面の欠落、未トリム、オープンエッジの問題を多数修正。|STEP 가져오기에서 면 누락, 트림되지 않은 면, 열린 모서리 문제를 다수 수정했습니다.
+ReduceMesh 計算時會顯示進度，也能轉動視圖。|ReduceMesh の計算中に進行状況が表示され、ビューも操作できます。|ReduceMesh 계산 중에 진행 상황이 표시되고 뷰도 조작할 수 있습니다.
+最近的更新|最近の更新|최근 업데이트
+依官方發行公告與文件整理，查詢日期 2026 年 12 月 27 日。測試版與候選版的內容可能再變動，我們沒有安裝測試。|公式のリリース告知とドキュメントをもとに、2026年12月27日に確認しました。テスト版とリリース候補の内容は変わる可能性があり、当サイトではインストールして試していません。|공식 릴리스 공지와 문서를 바탕으로 2026년 12월 27일에 확인했습니다. 테스트 버전과 릴리스 후보의 내용은 바뀔 수 있으며 직접 설치해 시험하지는 않았습니다.
+官方發行公告（英文）|公式リリース告知（英語）|공식 릴리스 공지(영어)
+GH2 電池圖鑑依 9.4 官方文件更新：新增 7 顆電池與小圖例，3 顆的名稱或接點改名，1 顆標示為已移除。|GH2 図鑑を 9.4 の公式ドキュメントに合わせて更新。7個のコンポーネントと図例を追加し、3個の名称または端子名を変更、1個を削除済みと表示。|GH2 도감을 9.4 공식 문서에 맞춰 업데이트했습니다. 컴포넌트와 예시 7개를 추가하고 3개의 이름 또는 단자 이름을 바꾸었으며 1개를 삭제됨으로 표시했습니다.
+Rhino 9 專區加入最近的更新：9.2 正式版、9.3 候選版與 9.4 測試版，並補上 6 項新功能。|Rhino 9 のページに 9.2 正式版、9.3 リリース候補、9.4 テスト版の更新内容と、新機能6項目を追加。|Rhino 9 구역에 9.2 정식 버전, 9.3 릴리스 후보, 9.4 테스트 버전의 변경 내용과 새 기능 6개를 추가했습니다.
+更新 VisualARQ、Ladybug、Honeybee 與 OpenNest 的版本資訊，以及外掛下載次數。|VisualARQ、Ladybug、Honeybee、OpenNest のバージョン情報と、プラグインのダウンロード数を更新。|VisualARQ, Ladybug, Honeybee, OpenNest의 버전 정보와 플러그인 다운로드 수를 업데이트했습니다.
+頁尾的 email、Threads 與 Instagram 改成圖示連結。|フッターの email、Threads、Instagram をアイコンのリンクに変更。|바닥글의 email, Threads, Instagram을 아이콘 링크로 바꾸었습니다.

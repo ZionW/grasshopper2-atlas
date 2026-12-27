@@ -1,6 +1,6 @@
 import json,os,sys
 S=os.path.dirname(os.path.abspath(__file__));O=sys.argv[1];os.makedirs(O,exist_ok=True)
-d=json.load(open(S+'/data.json'));zn=json.load(open(S+'/zh/names.json'));zn.update({'Second ':'第二','Motion':'移動量','Paper Type':'紙張類型'})
+d=json.load(open(S+'/data.json'));zn=json.load(open(S+'/zh/names.json'));zn.update({'Second ':'第二','Motion':'移動量','Paper Type':'紙張類型','Tree ':'樹木','Base ':'底部圓'})
 zh={}
 for i in range(7):
   for l in open(f'{S}/zh/{i:02}.txt'):
@@ -39,7 +39,7 @@ for i in range(3):
 LX=[dict(n=[x[2] for x in D],d=[x[3] for x in D],p=[zn.get(k,k) for k in N],f=list(F),c=[v[0] for v in CAT.values()],s=list(SUB.values()))]
 for L in 0,1:
   sep='、' if L==0 else ', '
-  LX.append(dict(n=[names.name(x['n'],L) for x in d],d=[jk[i][L] for i in range(len(d))],p=[['秒','초'][L] if k=='Second' else names.name(k.strip(),L) for k in N],f=[sep.join(TJ[L][iT[t]] for t in f.split('、')) for f in F],c=CJ[L],s=list(SJ[L].values())))
+  LX.append(dict(n=[names.name(x['n'],L) for x in d],d=[jk[i][L] for i in range(len(d))],p=[['秒','초'][L] if k=='Second' else names.name(k if k in names.OV else k.strip(),L) for k in N],f=[sep.join(TJ[L][iT[t]] for t in f.split('、')) for f in F],c=CJ[L],s=list(SJ[L].values())))
 assert all(len(s)==len(SUB) for s in SJ)
 UI=dict((a,[b,c]) for a,b,c in(l.rstrip('\n').split('|') for l in open(S+'/jk/ui.txt') if l.strip()));RUN=json.load(open(S+'/jk/runs.json'));GH1=json.load(open(S+'/cmp.json'))['rows']
 G1X={int(l.split('|',1)[0]):l.rstrip('\n').split('|')[1:] for l in open(S+'/jk/g1.txt') if l.strip()};KA,R9=[[[*r[:2],r[2] if f=='r9' else int(r[2]),r[3:]] for r in (l.rstrip('\n').split('|') for l in open(f'{S}/jk/{f}.txt') if l.strip())] for f in('ka','r9')];PL=json.load(open(S+'/jk/pl.json'))

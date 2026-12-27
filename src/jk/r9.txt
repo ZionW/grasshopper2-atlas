@@ -35,6 +35,9 @@ AI|Rhino with AI|AI MCPStart MCPConnect MCPStatus|讓 AI 助理連到正在編�
 製圖|GD&T|GeometricTolerance GeometricToleranceEdit|新增幾何公差標註與製圖符號。|幾何公差と製図記号が加わった。|기하 공차와 제도 기호가 추가됐다.
 製圖|Polyline offset|Polyline|畫多段線時直接產生偏移線，適合牆與道路。|ポリラインを描きながらオフセット線を作る。壁や道路に向く。|폴리라인을 그리면서 간격띄우기 선을 만든다. 벽과 도로에 알맞다.
 製圖|Text formatting||文字編輯器支援項目符號、上下標、字距與行距。|文字の編集で箇条書き、上付き・下付き、字間、行間が使える。|글자 편집기에서 글머리표, 위·아래 첨자, 자간, 행간을 쓸 수 있다.
+製圖|Section styles||剖面樣式可以命名並套用到多個物件或圖層，改一次就全部更新。|断面スタイルに名前を付けて複数のオブジェクトやレイヤに適用でき、一度の変更がすべてに反映される。|단면 스타일에 이름을 붙여 여러 객체나 레이어에 적용하고, 한 번 고치면 모두 바뀐다.
+製圖|Block library|BlockContent|內建門窗、家具等常用 2D 圖塊，可以直接拖進圖面。|ドア・窓・家具などの2Dブロックが付属し、図面へドラッグして使える。|문, 창, 가구 등 자주 쓰는 2D 블록이 들어 있어 도면으로 끌어다 쓸 수 있다.
+製圖|DimUserText|DimUserText|讀取物件的屬性文字，直接產生引線標註。|オブジェクトの属性テキストを読み取り、引出線の注釈を作る。|객체의 속성 텍스트를 읽어 지시선 주석을 만든다.
 檢查|Global Edge Continuity|GlobalEdgeContinuity|一次檢查多片曲面之間的位置、切線與曲率連續。|複数サーフェス間の位置・接線・曲率の連続性を一度に調べる。|여러 서피스 사이의 위치·접선·곡률 연속을 한 번에 검사한다.
 檢查|GCon, Zebra, PointDeviation|GCon Zebra PointDeviation|連續性可報告到 G4，斑馬紋與點偏差的介面也更新。|連続性はG4まで表示。ゼブラと点の偏差の画面も更新された。|연속성을 G4까지 알려 주며 지브라와 점 편차 화면도 새로워졌다.
 檢查|Overlap|Overlap|找出重複的點與重疊的曲線。|重複した点と重なる曲線を探す。|중복된 점과 겹친 곡선을 찾는다.
@@ -51,7 +54,10 @@ Grasshopper 1|ShapeMap||把平面曲線或影像圖樣貼到立體造型，並�
 Grasshopper 1|Hatch, Clip & Section||在定義裡直接建立剖面線、截平面與剖面。|定義の中でハッチング・クリッピング平面・断面を作る。|정의 안에서 해치·클리핑 평면·단면을 만든다.
 Grasshopper 1|Viewport Widgets||在 Rhino 視窗放置控制器，不必回到畫布調整。|Rhinoのビューに操作部品を置き、画面を切り替えずに調整する。|Rhino 뷰에 조작 위젯을 두어 캔버스로 돌아가지 않고 조정한다.
 Grasshopper 1|Content Viewer, Value Picker||直接在畫布預覽資料，並從長清單中搜尋與挑選。|キャンバスでデータを確認し、長いリストから検索して選ぶ。|캔버스에서 데이터를 미리 보고 긴 목록에서 검색해 고른다.
+Grasshopper 1|Variable Fillet Edge, Continuous Patch||新增可變半徑圓角與連續補面的電池。|可変半径フィレットと連続パッチのコンポーネントを追加。|가변 반경 필렛과 연속 패치 컴포넌트가 추가되었다.
 Grasshopper 2|Grasshopper 2||隨 Rhino 9 提供，加入迴圈、中繼資料與多執行緒。|Rhino 9に付属。ループ・メタデータ・マルチスレッドが加わった。|Rhino 9에 포함된다. 반복·메타데이터·멀티스레드가 추가됐다.
+Grasshopper 2|Slider animation||滑桿等數值物件可以播放動畫，並匯出 GIF、APNG 或 MP4。|スライダーなどの値オブジェクトを動かし、GIF・APNG・MP4 に書き出せる。|슬라이더 같은 값 객체를 애니메이션으로 재생하고 GIF, APNG, MP4로 내보낼 수 있다.
 開發|.NET 10, ScriptEditor|ScriptEditor|外掛可使用 .NET 10，腳本編輯器新增測試面板與套件搜尋。|プラグインは.NET 10に対応。スクリプトエディタにテストとパッケージ検索が加わった。|플러그인이 .NET 10을 지원하고 스크립트 편집기에 테스트와 패키지 검색이 추가됐다.
 開發|Rhino.Compute on Linux||可在 Linux 伺服器透過網路介面執行 Rhino 與 Grasshopper 運算。|LinuxサーバーでRhinoとGrasshopperの計算を実行できる。|Linux 서버에서 Rhino와 Grasshopper 계산을 실행할 수 있다.
 開發|Package Manager|PackageManager|外掛依下載次數排序，也能搜尋作者與說明。|プラグインをダウンロード数順に並べ、作者や説明でも検索できる。|플러그인을 다운로드 수로 정렬하고 만든 이와 설명으로도 찾는다.
+開發|C++ SDK on Mac||Mac 也能用 C++ 開發 Rhino 外掛。|Mac でも C++ で Rhino プラグインを開発できる。|Mac에서도 C++로 Rhino 플러그인을 개발할 수 있다.
